@@ -17,7 +17,7 @@ const ehAdmin=()=>!!usuario&&(String(usuario.email||'').toLowerCase()===ADMIN||(
 const podeEditar=()=>ehAdmin()||(!!perfil&&['admin','editor'].includes(perfil.papel));
 const nomeUsuario=()=>(perfil&&perfil.nome)||(usuario&&usuario.email)||'';
 const limpar=o=>JSON.parse(JSON.stringify(o));
-const chave=o=>JSON.stringify(Object.assign({},o,{_por:undefined,_em:undefined}));
+const chave=o=>JSON.stringify(Object.assign({},o,{_por:undefined,_em:undefined,_uid:undefined}));
 const refDiv=(...p)=>FB.doc(db,'divisoes',DIV,...p);
 const PAPEIS={leitor:'Leitor — só consulta',editor:'Editor — consulta e lança',admin:'Administrador — tudo, inclusive usuários'};
 
@@ -65,7 +65,7 @@ function iniciarNuvem(){
  telaCarregando('Conectando…');
  FB.onAuthStateChanged(auth,u=>{
   unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];
-  usuario=u;perfil=null;iniciado=false;primeiraCarga=false;
+  usuario=u;perfil=null;iniciado=false;primeiraCarga=false;tab='painel';
   COLS.forEach(c=>{enviado[c].clear();carregou[c]=false;doServidor[c]=false;pend[c]=false;S[c]=[]});carregou.config=false;
   if(!u){fechar();telaLogin('');return}
   telaCarregando();ouvirPerfil();
@@ -92,6 +92,7 @@ function ouvirDados(){
   unsubs.push(FB.onSnapshot(FB.collection(db,'divisoes',DIV,c),{includeMetadataChanges:true},snap=>{
    pend[c]=snap.metadata.hasPendingWrites;doServidor[c]=doServidor[c]||!snap.metadata.fromCache;
    const mudou=!carregou[c]||snap.docChanges().length>0;
+   if(primeiraCarga&&mudou)avisarAoVivo(c,snap);
    if(mudou)aplicarRemoto(c,snap);
    carregou[c]=true;
    if(!primeiraCarga)aposCarga();else if(mudou)agendarRender();else atualizarStatus();
@@ -129,7 +130,12 @@ function concluirCarga(){
  esconderLogin();render();
  const tem=COLS.some(c=>S[c].length);
  if(tem&&podeEditar()&&COLS.every(c=>doServidor[c])&&aplicarPatches(S))salvar();
- if(tem&&S.config.popupHoje!==false)setTimeout(dialogoHoje,200);
+ visitaAnterior=lsGet(chaveVisita())||null;
+ inicioSessao=new Date().toISOString();
+ novidadesSessao=visitaAnterior?alteracoes(visitaAnterior):[];
+ lsSet(chaveVisita(),inicioSessao);
+ render();
+ if(tem&&(S.config.popupHoje!==false||novidadesSessao.length))setTimeout(dialogoHoje,200);
 }
 function agendarRender(){
  if(renderAgendado)return;renderAgendado=true;
@@ -139,6 +145,75 @@ function agendarRender(){
   renderAgendado=false;render();
  },60);
 }
+
+/* ---------- novidades: o que outras pessoas alteraram ---------- */
+let visitaAnterior=null,inicioSessao=null,novidadesSessao=[],filaAvisos=[],timerAviso=null;
+const chaveVisita=()=>'f44.visita.'+(usuario?usuario.uid:'');
+const ehMeu=o=>o._uid?o._uid===usuario.uid:(o._por||'')===nomeUsuario();
+const ROT_COL={reparos:'Reparo',aquisicoes:'Aquisição',estoque:'Estoque',manual:'Dado de manual',agenda:'Agenda',equipamentos:'Equipamento',codeq:'CODEQ'};
+function alteracoes(desde){
+ const l=[];
+ COLS.forEach(c=>S[c].forEach(o=>{if(o._em&&(!desde||o._em>desde)&&!ehMeu(o))l.push({c,o})}));
+ return l.sort((a,b)=>b.o._em.localeCompare(a.o._em));
+}
+function descrAlt({c,o}){
+ let nome=o.item||o.titulo||o.nome||o.equipamento||'',det='';
+ if(c==='reparos'){const u=ultimo(o);det=u?u.texto:o.status}
+ else if(c==='equipamentos')det=o.situacao+(o.obs?' — '+o.obs:'');
+ else if(c==='agenda')det=br(o.data)+(o.hora?' '+o.hora:'')+' · '+(o.feito||'Previsto');
+ else if(c==='estoque'){det=temSaldo(o)?'Saldo '+num(saldo(o))+' '+o.unidade:''}
+ else if(c==='aquisicoes')det=o.status;
+ else if(c==='manual'){nome=o.equipamento;det=o.parametro+': '+o.valor+(o.unidade?' '+o.unidade:'')}
+ else if(c==='codeq')det=o.codigo;
+ return{nome,det};
+}
+function irPara(c,id){
+ fechar();
+ if(c==='agenda'){const a=S.agenda.find(x=>x.id===id);if(a){calSel=a.data;calMes=null}ir('agenda')}
+ else if(c==='reparos')ir('reparos','todos');
+ else if(c==='aquisicoes')ir('aquisicoes','todas');
+ else if(c==='estoque')ir('estoque','todos');
+ else if(c==='codeq')ir('manual','__codeq');
+ else ir(c);
+}
+function listaAlt(l,max,marcarNovas){
+ return `<ul class="att">${l.slice(0,max).map(x=>{const d=descrAlt(x),novo=marcarNovas&&visitaAnterior&&x.o._em>visitaAnterior&&x.o._em<=inicioSessao;
+  return `<li onclick="irPara('${x.c}','${x.o.id}')"><span class="tag ${novo?'red':'blu'}">${novo?'Novo':ROT_COL[x.c]}</span><div><b>${esc(d.nome)}</b>${d.det?`<small style="display:block">${esc(d.det)}</small>`:''}<small style="display:block;font-size:12px">${novo?esc(ROT_COL[x.c])+' · ':''}por ${esc(x.o._por||'?')} · ${dt(x.o._em)}</small></div></li>`}).join('')}</ul>`;
+}
+function painelNovidades(){
+ if(!primeiraCarga)return'';
+ const desde=new Date(Date.now()-7*864e5).toISOString(),l=alteracoes(desde);
+ if(!l.length)return'';
+ const novas=novidadesSessao.length;
+ return `<div class="panel"><h2>🔔 Alterações de outras pessoas <span class="d">últimos 7 dias${novas?' · '+novas+' desde a sua última visita':''}</span></h2>
+  ${listaAlt(l,6,true)}${l.length>6?`<details><summary>Ver todas (${l.length})</summary>${listaAlt(l.slice(6),200,true)}</details>`:''}</div>`;
+}
+function avisarAoVivo(c,snap){
+ snap.docChanges().forEach(ch=>{
+  if(ch.type==='removed')return;
+  const v=ch.doc.data();
+  if(v._em&&inicioSessao&&v._em>inicioSessao&&!ehMeu(v))filaAvisos.push({c,o:v});
+ });
+ if(!filaAvisos.length)return;
+ clearTimeout(timerAviso);
+ timerAviso=setTimeout(()=>{
+  const f=filaAvisos;filaAvisos=[];
+  const x=f[0],d=descrAlt(x);
+  toast('🔔 '+(x.o._por||'Alguém')+' alterou '+ROT_COL[x.c].toLowerCase()+': '+d.nome+(f.length>1?' (+'+(f.length-1)+')':''));
+ },400);
+}
+window.irPara=irPara;
+// painel de novidades no topo do Painel
+const _vPainel=vPainel;
+window.vPainel=function(){return painelNovidades()+_vPainel()};
+// novidades no resumo do dia
+const _dialogoHoje=dialogoHoje;
+window.dialogoHoje=function(){
+ _dialogoHoje();
+ if(!novidadesSessao.length)return;
+ const b=document.getElementById('dlgb');
+ b.insertAdjacentHTML('afterbegin',`<div class="full dhoje"><h3>🔔 Desde a sua última visita (${dt(visitaAnterior)})</h3>${listaAlt(novidadesSessao,8,false)}${novidadesSessao.length>8?`<p class="hint" style="margin:4px 0 0">+ ${novidadesSessao.length-8} outras — veja no Painel.</p>`:''}</div>`);
+};
 
 /* ---------- gravação: envia só o que mudou ---------- */
 window.salvar=function(){
@@ -156,7 +231,7 @@ window.salvar=function(){
     let n=0;try{n=antes?(JSON.parse(antes).historico||[]).length:0}catch(e){}
     o.historico.forEach((h,i)=>{if(i>=n&&!h.por)h.por=quem});
    }
-   o._por=quem;o._em=agora;
+   o._por=quem;o._uid=usuario.uid;o._em=agora;
    enviado[c].set(o.id,chave(o));
    FB.setDoc(refDiv(c,o.id),limpar(o)).catch(erroGravar);
   });
