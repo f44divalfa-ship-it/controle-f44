@@ -1,0 +1,39 @@
+CONTROLE DA DIVISÃO — FRAGATA INDEPENDÊNCIA (versão online)
+===========================================================
+
+PARTE 1 — FIREBASE (console.firebase.google.com, com o e-mail funcional)
+ 1. "Criar um projeto" → nome: controle-f44 → pode desativar o Google Analytics → Criar.
+ 2. Menu Criação (Build) → Authentication → Vamos começar → E-mail/senha → Ativar → Salvar.
+ 3. Authentication → Usuários → Adicionar usuário: o e-mail funcional + uma senha forte.
+    (Esse é o login do administrador no aplicativo.)
+ 4. Criação → Firestore Database → Criar banco de dados → local: southamerica-east1 (São Paulo)
+    → "Iniciar no modo de produção" → Criar.
+ 5. Firestore → aba Regras → apague tudo → cole o conteúdo do arquivo regras-firestore.txt
+    → troque SEU_EMAIL_FUNCIONAL@gmail.com pelo e-mail funcional (minúsculas) → Publicar.
+ 6. Engrenagem (Configurações do projeto) → Geral → Seus apps → ícone </> (Web)
+    → apelido: controle-f44 → NÃO marque Hosting → Registrar app.
+    Copie o bloco "firebaseConfig" (apiKey, authDomain, projectId...).
+ 7. Abra o arquivo config.js desta pasta e cole cada valor no lugar de COLE_AQUI,
+    e o e-mail funcional em ADMIN_EMAIL. (Ou mande o bloco para o Claude preencher.)
+
+PARTE 2 — PUBLICAR (GitHub Pages, gratuito)
+ 8. Crie uma conta em github.com (pode ser com o mesmo e-mail funcional).
+ 9. "+" → New repository → nome: controle-f44 → Public → Create repository.
+10. Clique em "uploading an existing file" → arraste TODOS os arquivos desta pasta
+    (exceto este COMO-INSTALAR.txt, se quiser) → Commit changes.
+11. Settings → Pages → Source: "Deploy from a branch" → Branch: main / (root) → Save.
+    Em 1 a 2 minutos o endereço fica pronto: https://SEU-USUARIO.github.io/controle-f44/
+12. (Recomendado) No Firebase: Authentication → Configurações → Domínios autorizados
+    → Adicionar domínio → SEU-USUARIO.github.io
+
+PARTE 3 — PRIMEIRO USO
+13. Abra o endereço, entre com o e-mail funcional e a senha do passo 3.
+14. Aparece "O banco de dados está vazio" → Importar → escolha o dados-F44.json mais recente.
+15. Em ⚙ Ajustes: coloque seu posto e nome; em Usuários, crie o acesso de cada pessoa
+    (Leitor = só consulta; Editor = consulta e lança; Administrador = tudo).
+16. No iPhone: abra o endereço no Safari → Compartilhar → "Adicionar à Tela de Início".
+
+OBSERVAÇÕES
+- O código fica público no GitHub, mas os DADOS não: só quem tem login liberado vê.
+- Os valores do config.js não são senhas. Nunca publique senhas em nenhum arquivo.
+- Para atualizar o aplicativo no futuro: substitua os arquivos no GitHub (Add file → Upload files).

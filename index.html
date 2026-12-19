@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fragata Independência — F44</title>
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b2545">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Divisão F44">
+<style>
+:root{--navy:#0b2545;--navy2:#14396b;--bg:#eef2f6;--card:#fff;--line:#dde3ea;--txt:#1b2733;--mut:#64748b;--red:#c62828;--amb:#c77c02;--grn:#2e7d32;--blu:#1565c0;--pur:#6a1b9a;--tea:#00838f;--gry:#78909c;--r:12px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:15px;line-height:1.4}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:12px 20px 0;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:13px;flex:1;min-width:230px}
+.brand img{height:54px;width:auto;flex:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+.brand h1{font-size:20px;margin:0;font-weight:650;letter-spacing:.3px}
+.brand small{display:block;opacity:.78;font-size:13px;font-weight:400;margin-top:1px;letter-spacing:.3px}
+.search{flex:0 1 330px;position:relative;width:100%}
+.search input{width:100%;padding:9px 30px 9px 34px;border-radius:20px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:14px;outline:none;font-family:inherit}
+.search input::placeholder{color:rgba(255,255,255,.72)}
+.search input:focus{background:rgba(255,255,255,.25)}
+.search svg{position:absolute;left:12px;top:10px;opacity:.85}
+.search .x{position:absolute;right:8px;top:5px;background:none;border:0;color:#fff;font-size:18px;cursor:pointer;opacity:.8}
+nav{display:flex;gap:2px;margin:8px auto 0;overflow-x:auto;scrollbar-width:none;max-width:1180px}
+nav::-webkit-scrollbar{display:none}
+nav button{background:none;border:0;color:rgba(255,255,255,.72);padding:10px 12px;font-size:14.5px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-family:inherit}
+nav button:hover{color:#fff}
+nav button.on{color:#fff;border-bottom-color:#7fb3ff;font-weight:600}
+nav .n{background:rgba(255,255,255,.2);border-radius:10px;padding:1px 7px;font-size:12px;margin-left:6px;font-weight:600}
+nav .n.w{background:#e53935}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 50px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:0 16px 30px}
+.banner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:11px 14px;border-radius:var(--r);margin-bottom:14px;font-size:14px}
+.banner.amb{background:#fff3e0;border:1px solid #ffcc80}
+.banner.red{background:#ffebee;border:1px solid #ef9a9a}
+.btn{font-family:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--txt);padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:550;transition:.12s}
+.btn:hover{border-color:#b8c4d2;background:#f8fafc}
+.btn.pri{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.btn.pri:hover{background:var(--navy)}
+.btn.grn{color:var(--grn);border-color:#a5d6a7}
+.btn.red{color:var(--red);border-color:#ef9a9a}
+.btn.ghost{border-color:transparent;color:var(--mut);background:none}
+.btn.danger{color:#fff;background:var(--red);border-color:var(--red)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:default}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{font-family:inherit;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;border-top:4px solid var(--blu);transition:.12s}
+.kpi:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(11,37,69,.08)}
+.kpi b{display:block;font-size:32px;line-height:1.1;color:var(--navy)}
+.kpi span{display:block;font-weight:600;margin-top:2px;color:var(--txt);font-size:14px}
+.kpi small{color:var(--mut);font-size:12.5px}
+.k-amb{border-top-color:var(--amb)}.k-pur{border-top-color:var(--pur)}.k-red{border-top-color:var(--red)}.k-red b{color:var(--red)}.k-grn{border-top-color:var(--grn)}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.cols .panel,.hoje .panel,.cal .panel{margin-bottom:0}
+.panel h2{font-size:15px;margin:0 0 12px;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel h2 .d{font-weight:400;color:var(--mut);font-size:13.5px}
+.panel h2 .sp{flex:1}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#eef1f4;margin:4px 0 8px}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mut);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.att{list-style:none;margin:0;padding:0}
+.att li{display:flex;gap:10px;padding:9px 0;border-top:1px solid #f0f2f5;cursor:pointer}
+.att li:first-child{border-top:0}
+.att .tag{flex:none;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;padding:3px 7px;border-radius:6px;height:fit-content;margin-top:1px}
+.tag.red{background:#ffebee;color:var(--red)}.tag.amb{background:#fff3e0;color:var(--amb)}.tag.pur{background:#f3e5f5;color:var(--pur)}.tag.blu{background:#e3f2fd;color:var(--blu)}
+.att b{display:block;font-size:14px}.att small{color:var(--mut);font-size:13px}
+.tl{list-style:none;margin:0;padding:0 0 0 4px}
+.tl li{position:relative;padding:0 0 12px 18px;border-left:2px solid #e3e8ee;font-size:13.5px}
+.tl li:last-child{border-left-color:transparent}
+.tl li::before{content:"";position:absolute;left:-6px;top:3px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--navy2)}
+.tl b{color:var(--navy)}.tl small{color:var(--mut);display:block}
+.hoje{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-bottom:14px}
+.hoje .panel:first-child{border-top:4px solid var(--navy2)}
+.evs{list-style:none;margin:0;padding:0}
+.ev{display:flex;gap:10px;padding:9px 10px;border-radius:9px;background:#f6f8fb;margin-bottom:7px;border-left:4px solid var(--c);align-items:flex-start}
+.ev .hr{flex:none;min-width:40px;font-weight:700;color:var(--navy2);font-size:13.5px}
+.ev .bd{flex:1;min-width:0}
+.ev b{display:block;font-size:14px}
+.ev .eq{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--navy2);border-radius:5px;padding:1px 7px;margin:3px 0 1px}
+.ev small{display:block;color:var(--mut);font-size:12.5px}
+.ev .inop{display:block;font-style:normal;color:var(--red);font-weight:600;font-size:12.5px}
+.ev .ea{display:flex;flex-direction:column;gap:4px;flex:none}
+.ev.feito{opacity:.6}.ev.feito b{text-decoration:line-through}
+.prox{list-style:none;margin:0;padding:0}
+.prox li{display:flex;gap:10px;padding:8px 0;border-top:1px solid #f0f2f5;font-size:13.5px;cursor:pointer}
+.prox li:first-child{border-top:0}
+.prox .dt{flex:none;width:58px;font-weight:700;color:var(--navy2)}
+.prox .dt small{display:block;font-weight:500;color:var(--mut);font-size:11.5px;text-transform:capitalize}
+.prox .tx{flex:1}
+.prox .tx small{display:block;color:var(--mut);font-size:12.5px}
+.prox i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.board{display:flex;flex-wrap:wrap;gap:8px}
+.eqc{display:flex;align-items:center;gap:7px;border:1px solid #c8e6c9;border-radius:20px;padding:6px 12px;font-size:13.5px;background:#f4fbf4;cursor:pointer;font-family:inherit;color:var(--txt)}
+.eqc i{width:10px;height:10px;border-radius:50%;background:var(--grn);flex:none}
+.eqc.inop{border-color:#ef9a9a;background:#ffebee;font-weight:600}.eqc.inop i{background:var(--red)}
+.eqc.rest{border-color:#ffcc80;background:#fff3e0;font-weight:600}.eqc.rest i{background:var(--amb)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.sp{flex:1}
+.chip{font-family:inherit;border:1px solid var(--line);background:#fff;border-radius:18px;padding:6px 12px;font-size:13.5px;cursor:pointer;color:var(--txt)}
+.chip.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.chip i{font-style:normal;opacity:.65;margin-left:3px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.card.rep{border-left:5px solid var(--amb)}
+.card.rep.p-alta{border-left-color:var(--red)}.card.rep.p-baixa{border-left-color:var(--gry)}
+.card.eqp{border-left:5px solid var(--grn)}.card.eqp.inop{border-left-color:var(--red)}.card.eqp.rest{border-left-color:var(--amb)}
+.card.done{opacity:.72}
+.card.aq.atr{border-color:#ef9a9a;box-shadow:inset 0 0 0 1px #ffcdd2}
+.card.est.low{border-color:#ef9a9a;background:linear-gradient(#fff,#fffafa)}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{margin:0;font-size:15.5px;color:var(--navy)}
+.sub{color:var(--mut);font-size:12.5px;margin-top:2px}
+.card p{margin:0;font-size:14px}
+.st{flex:none;font-size:11.5px;font-weight:650;padding:4px 9px;border-radius:12px;white-space:nowrap;background:#eceff1;color:#455a64}
+.s-em-andamento,.s-solicitado{background:#e3f2fd;color:var(--blu)}
+.s-aguardando-material,.s-em-tramite{background:#fff3e0;color:var(--amb)}
+.s-aguardando-apoio-externo{background:#f3e5f5;color:var(--pur)}
+.s-aguardando-laudo-analise{background:#e0f2f1;color:var(--tea)}
+.s-concluido,.s-recebido{background:#e8f5e9;color:var(--grn)}
+.s-cancelado{text-decoration:line-through}
+.s-low,.s-inoperante{background:#ffebee;color:var(--red)}
+.s-operando{background:#e8f5e9;color:var(--grn)}
+.s-operando-com-restricao{background:#fff3e0;color:var(--amb)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mut)}
+.pri{font-weight:650}.pri.p-alta{color:var(--red)}.pri.p-media{color:var(--amb)}.pri.p-baixa{color:var(--gry)}
+.late{color:var(--red)!important;font-weight:600;font-style:normal}
+.last{background:#f5f8fb;border-radius:8px;padding:8px 10px;font-size:13.5px}
+.last b{color:var(--navy2);margin-right:5px}
+.peds{display:flex;flex-direction:column;gap:3px;font-size:13px}
+.peds .ag{color:var(--navy2);font-weight:550}
+details summary{cursor:pointer;color:var(--navy2);font-size:13px;font-weight:550}
+.hist{margin:8px 0 0;padding-left:18px;font-size:13px}.hist li{margin-bottom:4px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.steps{display:flex;margin:2px 0}
+.steps div{flex:1;position:relative;text-align:center;font-size:11px;color:var(--mut)}
+.steps div::before{content:"";position:absolute;top:6px;left:-50%;width:100%;height:2px;background:#dfe5eb;z-index:0}
+.steps div:first-child::before{display:none}
+.steps div.ok::before{background:var(--grn)}
+.steps i{display:block;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #cfd8e3;margin:0 auto 3px;position:relative;z-index:1}
+.steps div.ok i{background:var(--grn);border-color:var(--grn)}
+.steps div.ok span{color:var(--txt)}
+.saldo b{font-size:30px;color:var(--navy);line-height:1}
+.saldo span{font-weight:600;color:var(--mut)}
+.saldo small{float:right;color:var(--mut);margin-top:12px;font-size:12.5px}
+.low .saldo b{color:var(--red)}
+.gauge{height:8px;background:#edf1f5;border-radius:4px;position:relative}
+.gauge i{display:block;height:100%;border-radius:4px;background:var(--grn)}
+.low .gauge i{background:var(--red)}
+.gauge u{position:absolute;top:-3px;width:2px;height:14px;background:#455a64;text-decoration:none}
+table.mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+table.mini td{padding:4px 6px;border-top:1px solid #f0f2f5}
+table.mini .e{color:var(--grn);font-weight:600}table.mini .s{color:var(--red);font-weight:600}
+table.mini button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:14px}
+.manual{columns:2 420px;column-gap:12px}
+.card.man{break-inside:avoid;margin-bottom:12px;display:block}
+.card.man h3{margin-bottom:8px;padding-bottom:8px;border-bottom:2px solid #e8eef5}
+.card.man table{width:100%;border-collapse:collapse}
+.card.man tr{cursor:pointer}
+.card.man tr:hover{background:#f7fafd}
+.card.man th{text-align:left;font-weight:500;color:#41566e;font-size:13.5px;padding:6px 8px 6px 0;width:45%;vertical-align:top;border-top:1px solid #f2f4f7}
+.card.man td{padding:6px 4px;font-size:14px;vertical-align:top;border-top:1px solid #f2f4f7}
+.card.man tr:first-child th,.card.man tr:first-child td{border-top:0}
+.card.man b{color:var(--navy)}
+.src{color:var(--mut);font-size:11.5px;text-align:right;width:28%}
+.obs{color:var(--mut);font-size:12px}
+.hint{color:var(--mut);font-size:13.5px;margin:0 0 12px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px;background:#fff;border:1px dashed #cdd6e0;border-radius:var(--r)}
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin:20px 0 10px;font-weight:650}
+.sec:first-child{margin-top:0}
+/* calendário */
+.cal{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:start}
+.calbar{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.calbar h2{margin:0 6px;font-size:18px;color:var(--navy);min-width:170px;text-align:center}
+.mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mes .wd{background:#f3f6f9;text-align:center;font-size:11.5px;font-weight:650;color:var(--mut);padding:6px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-transform:uppercase}
+.dia{min-height:94px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 5px;cursor:pointer;background:#fff;overflow:hidden;min-width:0}
+.dia:hover{background:#f7fafd}
+.dia.fds{background:#fafbfc}
+.dia.fora{background:#f3f5f7}.dia.fora .nd{color:#b0bec5}
+.dia .nd{font-size:12.5px;font-weight:650;color:#41566e;display:inline-block;width:23px;height:23px;line-height:23px;text-align:center;border-radius:50%}
+.dia.hoj .nd{background:var(--navy2);color:#fff}
+.dia.sel{box-shadow:inset 0 0 0 2px #42a5f5;background:#f3f9ff}
+.pill{display:block;font-style:normal;font-size:11px;background:#f1f4f8;color:var(--c);border-left:3px solid var(--c);border-radius:4px;padding:1px 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.pill.ok{opacity:.45;text-decoration:line-through}
+.pill.inop{background:#ffebee}
+.dia small{font-size:10.5px;color:var(--mut);display:block;margin-top:1px}
+.legcal{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:12px;color:var(--mut);margin-top:10px}
+.legcal i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.dhoje h3{font-size:14px;color:var(--navy);margin:14px 0 8px}
+.dhoje h3:first-child{margin-top:0}
+.dhoje .vaz{color:var(--mut);font-size:13.5px;margin:0 0 6px}
+/* formulários */
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.set .panel{margin:0}
+.set .panel p{font-size:13.5px;color:#41566e;margin:0 0 10px}
+.set label{display:block;margin-bottom:10px;font-size:13px;color:var(--mut)}
+.set input{display:block;width:100%;margin-top:4px}
+input,select,textarea{font-family:inherit;font-size:15px;padding:8px 10px;border:1px solid #cfd8e3;border-radius:8px;background:#fff;color:var(--txt);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #90caf9;border-color:#64b5f6}
+input[type=checkbox]{width:auto}
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,94vw);max-height:90vh;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(11,37,69,.5)}
+dialog form{padding:18px 20px}
+dialog h2{margin:0 0 14px;font-size:18px;color:var(--navy)}
+.dlhead{display:flex;align-items:center;gap:12px;margin:-18px -20px 14px;padding:14px 20px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px 14px 0 0}
+.dlhead img{height:46px}
+.dlhead b{display:block;font-size:17px}.dlhead span{opacity:.8;font-size:13.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);font-weight:550}
+.grid .full{grid-column:1/-1}
+.dlga{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.dlga .sp{flex:1}
+#resumoTxt{font-family:Consolas,"Courier New",monospace;font-size:13px;height:300px;white-space:pre-wrap}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#1b2733;color:#fff;padding:10px 18px;border-radius:22px;font-size:14px;transition:.25s;z-index:100;opacity:0;pointer-events:none}
+#toast.on{transform:translateX(-50%);opacity:1}
+#imprimir{display:none}
+#login{position:fixed;inset:0;z-index:80;background:linear-gradient(160deg,#0b2545,#14396b 60%,#1d4e89);display:none;align-items:center;justify-content:center;padding:20px}
+.lg-box{background:rgba(255,255,255,.97);border-radius:18px;padding:28px 24px;width:min(380px,100%);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.lg-box img{height:110px;margin-bottom:8px}
+.lg-box h1{margin:0;font-size:21px;color:#0b2545}
+.lg-sub{margin:2px 0 18px;color:#64748b;font-size:14px}
+.lg-box input{margin-bottom:10px;font-size:16px;padding:11px 12px}
+.lg-box .btn.pri{width:100%;padding:12px;font-size:16px}
+.lnk{background:none;border:0;color:#14396b;font-family:inherit;font-size:14px;margin-top:12px;cursor:pointer;text-decoration:underline}
+.lg-msg{margin-top:12px;font-size:14px;color:#c62828;line-height:1.45}
+.lg-msg b{color:#1b2733}
+.spin{width:34px;height:34px;border:4px solid #dde3ea;border-top-color:#14396b;border-radius:50%;margin:6px auto 4px;animation:gira .9s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+body.ro button[onclick*="editar("],body.ro button[onclick*="andamento("],body.ro button[onclick*="mov("],body.ro button[onclick*="avancar("],
+body.ro button[onclick*="concluirEv("],body.ro button[onclick*="mudarSit("],body.ro button[onclick*="delMov("],body.ro button[onclick*="Lançar"]{display:none!important}
+@supports (padding:max(0px)){header{padding-top:max(12px,env(safe-area-inset-top))}}
+dialog:not([open]){display:none}
+dialog.poly{position:fixed;top:4vh;left:50%;transform:translateX(-50%);z-index:60;max-height:92vh;overflow:auto;background:#fff;margin:0}
+body.dlgopen::after{content:"";position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(11,37,69,.5);z-index:55}
+.starq{font-family:inherit;border:0;border-radius:16px;padding:7px 12px;font-size:13px;cursor:pointer;font-weight:600;white-space:nowrap}
+.starq.ok{background:rgba(129,199,132,.2);color:#c8f7c5}
+.starq.pend{background:#ffb300;color:#3e2700}
+.starq:empty{display:none}
+@media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}.cols,.hoje,.cal{grid-template-columns:1fr}}
+@media (max-width:600px){.dia{min-height:56px;padding:3px}.pill,.pill.inop{font-size:0;height:5px;padding:0;border-left:0;background:var(--c);margin-top:3px}.dia small{font-size:9px}.calbar h2{min-width:0;font-size:16px}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.kpi b{font-size:26px}header{padding:10px 12px 0}main{padding:14px 10px 40px}.brand img{height:44px}.brand h1{font-size:17px}}
+@media print{
+ @page{size:A4;margin:14mm 12mm}
+ body{background:#fff;font-size:10.5pt}
+ header,main,footer,dialog,#toast{display:none!important}
+ #imprimir{display:block;color:#000}
+ #imprimir .pcab{display:flex;align-items:center;gap:12px;border-bottom:2px solid #14396b;padding-bottom:6px;margin-bottom:6px}
+ #imprimir .pcab img{height:62px}
+ #imprimir h1{font-size:17pt;margin:0;color:#0b2545}
+ #imprimir .psub{color:#555;font-size:10pt}
+ #imprimir h2{font-size:12.5pt;color:#fff;background:#14396b;padding:4px 8px;margin:14px 0 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-after:avoid}
+ #imprimir h3{font-size:11pt;margin:10px 0 3px;color:#0b2545;break-after:avoid}
+ #imprimir table{width:100%;border-collapse:collapse;margin-bottom:6px}
+ #imprimir th,#imprimir td{border:1px solid #bbb;padding:3px 5px;text-align:left;vertical-align:top;font-size:9.5pt}
+ #imprimir th{background:#eef2f6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #imprimir tr{break-inside:avoid}
+ #imprimir .baixo{color:#c62828;font-weight:bold}
+}
+</style>
+</head>
+<body>
+<div id="login"></div>
+<header>
+ <div class="top">
+  <div class="brand">
+   <img src="emblema.png" alt="Emblema da Fragata Independência">
+   <div><h1 id="titulo">Fragata Independência</h1><small id="subtitulo"></small></div>
+  </div>
+  <div class="search">
+   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg>
+   <input id="busca" placeholder="Buscar em tudo (equipamento, item, pedido...)" autocomplete="off" oninput="buscar(this.value)">
+   <button class="x" id="limpaBusca" onclick="buscar('');document.getElementById('busca').value=''" style="display:none" title="Limpar">×</button>
+  </div>
+  <button id="stArq" class="starq" onclick="salvarArquivo()"></button>
+ </div>
+ <nav></nav>
+</header>
+<main id="app"></main>
+<footer>Dados na nuvem, sincronizados entre os aparelhos. Depois do primeiro acesso, funciona sem internet. · v4.0</footer>
+<div id="imprimir"></div>
+<dialog id="dlg"><form id="dlgf"><div id="dlgh"></div><div id="dlgb" class="grid"></div><div class="dlga" id="dlga"></div></form></dialog>
+<div id="toast"></div>
+<input type="file" id="arqDados" accept=".json,application/json" style="display:none" onchange="abrirArquivo(this.files[0]);this.value=''">
+<script src="config.js"></script>
+<script src="firebase.js"></script>
+<script src="xlsx.full.min.js"></script>
+<script>
+'use strict';
+const DEMO=/*__DEMO__*/false;
+const EMBLEMA='emblema.png';
+const KEY=DEMO?'controleDivisao.demo':'controleDivisao.f44', KEY_OLD='controleDivisao.v1';
+const STATUS_REP=['Aberto','Em andamento','Aguardando material','Aguardando apoio externo','Aguardando laudo / análise','Concluído'];
+const COR_REP={'Aberto':'#78909c','Em andamento':'#1565c0','Aguardando material':'#c77c02','Aguardando apoio externo':'#6a1b9a','Aguardando laudo / análise':'#00838f'};
+const STATUS_AQ=['A solicitar','Solicitado','Em trâmite','Recebido','Cancelado'];
+const ETAPAS=['A solicitar','Solicitado','Em trâmite','Recebido'];
+const PRIOR=['Alta','Média','Baixa'];
+const PO={'Alta':0,'Média':1,'Baixa':2};
+const CATS=['Gás refrigerante','Óleo','Graxa','Filtro','Combustível','Sobressalente','Consumível','Outro'];
+const SIT=['Inoperante','Operando com restrição','Operando'];
+const SITC={'Inoperante':'inop','Operando com restrição':'rest','Operando':'op'};
+const TIPOS_AG=['Serviço','Prazo','Licitação / cotação','Entrega / recebimento','Inspeção / teste','Outro'];
+const COR_AG={'Serviço':'#1565c0','Prazo':'#c62828','Licitação / cotação':'#6a1b9a','Entrega / recebimento':'#2e7d32','Inspeção / teste':'#00838f','Outro':'#78909c'};
+const SITS_AG=['Previsto','Realizado','Cancelado'];
+
+const SCHEMA={
+ reparos:{nome:'reparo',campos:[
+  {k:'equipamento',l:'Equipamento',req:1,dl:'equip'},
+  {k:'sistema',l:'Sistema / compartimento',dl:'sist'},
+  {k:'descricao',l:'Descrição da avaria / serviço',t:'area',req:1},
+  {k:'prioridade',l:'Prioridade',t:'sel',o:PRIOR,def:'Média'},
+  {k:'status',l:'Status do reparo',t:'sel',o:STATUS_REP,def:'Aberto'},
+  {k:'_sit',l:'Situação do equipamento',t:'situ'},
+  {k:'responsavel',l:'Responsável'},
+  {k:'referencia',l:'Nº OS / referência'},
+  {k:'abertura',l:'Data de abertura',t:'date',def:()=>hoje()},
+  {k:'previsao',l:'Previsão de conclusão',t:'date'}]},
+ agenda:{nome:'compromisso',campos:[
+  {k:'titulo',l:'O que está previsto',req:1,full:1},
+  {k:'data',l:'Data',t:'date',req:1,def:()=>hoje()},
+  {k:'dataFim',l:'Até (se durar vários dias)',t:'date'},
+  {k:'hora',l:'Horário',t:'time'},
+  {k:'tipo',l:'Tipo',t:'sel',o:TIPOS_AG,def:'Serviço'},
+  {k:'reparoId',l:'Ligado ao reparo',t:'rep'},
+  {k:'inoperante',l:'Equipamento fica inoperante?',t:'sel',o:['Não','Sim'],def:'Não'},
+  {k:'feito',l:'Situação',t:'sel',o:SITS_AG,def:'Previsto'},
+  {k:'obs',l:'Observações',t:'area'}]},
+ equipamentos:{nome:'equipamento',campos:[
+  {k:'nome',l:'Equipamento',req:1,full:1},
+  {k:'situacao',l:'Situação',t:'sel',o:SIT,def:'Operando'},
+  {k:'desde',l:'Nesta situação desde',t:'date'},
+  {k:'sistema',l:'Sistema / compartimento',dl:'sist'},
+  {k:'modelo',l:'Fabricante / modelo'},
+  {k:'codeq',l:'CODEQ'},
+  {k:'obs',l:'Observação',t:'area'}]},
+ aquisicoes:{nome:'aquisição / contratação',campos:[
+  {k:'item',l:'Item ou serviço',req:1,dl:'itens',full:1},
+  {k:'qtd',l:'Quantidade',t:'num'},
+  {k:'unidade',l:'Unidade',def:'un'},
+  {k:'pedido',l:'Nº do pedido / processo'},
+  {k:'origem',l:'Origem / fornecedor'},
+  {k:'status',l:'Status',t:'sel',o:STATUS_AQ,def:'A solicitar'},
+  {k:'reparoId',l:'Ligada ao reparo',t:'rep'},
+  {k:'solicitacao',l:'Data da solicitação',t:'date'},
+  {k:'previsao',l:'Previsão de chegada',t:'date'},
+  {k:'obs',l:'Observações',t:'area'}]},
+ estoque:{nome:'item de estoque',campos:[
+  {k:'item',l:'Item',req:1,full:1},
+  {k:'categoria',l:'Categoria',t:'sel',o:CATS,def:'Outro'},
+  {k:'pi',l:'PI / Símbolo'},
+  {k:'especificacao',l:'Especificação / embalagem'},
+  {k:'unidade',l:'Unidade (kg, L, balde...)',def:'un'},
+  {k:'uso',l:'Onde é usado',full:1},
+  {k:'fornecedor',l:'Depósito fornecedor'},
+  {k:'dispDeposito',l:'Disponível no depósito?',t:'sel',o:['','Disponível','Indisponível'],def:''},
+  {k:'minimo',l:'Estoque mínimo a bordo',t:'num'},
+  {k:'local',l:'Local de guarda'},
+  {k:'saldoInicial',l:'Saldo atual a bordo',t:'num',soNovo:1},
+  {k:'obs',l:'Observações',t:'area'}]},
+ codeq:{nome:'código CODEQ',campos:[
+  {k:'nome',l:'Equipamento / componente',req:1,full:1},
+  {k:'codigo',l:'CODEQ',req:1},
+  {k:'obs',l:'Observação'}]},
+ manual:{nome:'dado de manual',campos:[
+  {k:'equipamento',l:'Equipamento',req:1,dl:'equip',full:1},
+  {k:'parametro',l:'Parâmetro',req:1},
+  {k:'valor',l:'Valor',req:1},
+  {k:'unidade',l:'Unidade'},
+  {k:'fonte',l:'Fonte (manual, página)'},
+  {k:'obs',l:'Observação',t:'area'}]}
+};
+
+/* ---------- utilitários ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const slug=s=>norm(s).replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const hoje=()=>isoD(new Date());
+const desloc=(n,base)=>{const d=base?new Date(base+'T12:00:00'):new Date();d.setDate(d.getDate()+n);return isoD(d)};
+const br=iso=>{if(!iso)return'';const[y,m,d]=iso.split('-');return d+'/'+m+'/'+y};
+const brc=iso=>{if(!iso)return'';const[,m,d]=iso.split('-');return d+'/'+m};
+const dd=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+const dias=iso=>dd(hoje(),iso);
+const sem=iso=>new Date(iso+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const longa=iso=>cap(new Date(iso+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}));
+const num=n=>Number(n||0).toLocaleString('pt-BR',{maximumFractionDigits:2});
+const vazioN=v=>v===''||v==null;
+const aberto=r=>r.status!=='Concluído';
+const pendente=a=>a.status!=='Recebido'&&a.status!=='Cancelado';
+const atrasada=a=>pendente(a)&&a.previsao&&dias(a.previsao)<0;
+const saldo=e=>(e.movs||[]).reduce((s,m)=>s+(m.tipo==='E'?1:-1)*Number(m.qtd||0),0);
+const temSaldo=e=>(e.movs||[]).length>0;
+const baixo=e=>temSaldo(e)&&!vazioN(e.minimo)&&saldo(e)<Number(e.minimo);
+const ultimo=r=>{const h=r.historico||[];return h.length?h[h.length-1]:null};
+const pk=p=>({'Alta':'alta','Média':'media','Baixa':'baixa'})[p]||'media';
+const st=s=>`<span class="st s-${slug(s)}">${esc(s)}</span>`;
+const txtObj=o=>norm(Object.values(o).map(v=>typeof v==='object'?JSON.stringify(v):v).join(' '));
+const equipDe=nome=>S.equipamentos.find(e=>norm(e.nome)===norm(nome));
+const fimAg=a=>a.dataFim&&a.dataFim>a.data?a.dataFim:a.data;
+const sitAg=a=>a.feito||'Previsto';
+const semBaixa=()=>S.agenda.filter(a=>sitAg(a)==='Previsto'&&fimAg(a)<hoje()).sort((a,b)=>a.data.localeCompare(b.data));
+const repVencido=r=>aberto(r)&&r.previsao&&dias(r.previsao)<0;
+// situação efetiva: um serviço programado que deixa o equipamento inoperante hoje sobrepõe "Operando"
+function sitAtual(e){
+ if(e.situacao!=='Operando')return{s:e.situacao,nota:e.obs||''};
+ const H=hoje();
+ const a=S.agenda.find(a=>a.inoperante==='Sim'&&sitAg(a)==='Previsto'&&a.data<=H&&H<=fimAg(a)&&S.reparos.some(r=>r.id===a.reparoId&&norm(r.equipamento)===norm(e.nome)));
+ return a?{s:'Inoperante',nota:'Inoperante por serviço programado até '+brc(fimAg(a))+' ('+a.titulo+')',prog:1}:{s:'Operando',nota:e.obs||''};
+}
+const sitE=e=>sitAtual(e).s;
+
+let lsOK=true;
+try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){lsOK=false}
+let S, tab='painel', q='', calMes=null, calSel=null, carregadoSessao=false;
+const filtro={reparos:'abertos',aquisicoes:'pendentes',estoque:'todos',manual:'todos'};
+const bate=o=>!q||txtObj(o).includes(norm(q));
+
+function vazio(){return{config:{titulo:'Fragata Independência',subtitulo:'F44 · Controle da Divisão',ultimoBackup:null,popupHoje:true,modoRede:!DEMO,alteradoEm:null,salvoArquivoEm:null,salvoPor:''},reparos:[],aquisicoes:[],estoque:[],manual:[],agenda:[],equipamentos:[],codeq:[]}}
+function normalizar(d){
+ const s=Object.assign(vazio(),d);s.config=Object.assign(vazio().config,d.config||{});
+ ['reparos','aquisicoes','estoque','manual','agenda','equipamentos','codeq'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});
+ delete s.exemplo;return s;
+}
+/* correções aplicadas uma única vez, também sobre dados já salvos */
+const PATCHES=[];
+function aplicarPatches(s){
+ s.config.patches=s.config.patches||[];let mudou=false;
+ PATCHES.forEach(p=>{if(!s.config.patches.includes(p.id)){p.fn(s);s.config.patches.push(p.id);mudou=true}});
+ return mudou;
+}
+function carregar(){
+ let d=null;
+ if(DEMO){try{const r=localStorage.getItem(KEY);if(r)d=normalizar(JSON.parse(r))}catch(e){}S=d||dadosDemo();salvar(false);return S}
+ try{const r=localStorage.getItem(KEY);if(r)d=normalizar(JSON.parse(r))}catch(e){}
+ if(!d)try{const o=localStorage.getItem(KEY_OLD);if(o){const x=JSON.parse(o);if(!x.exemplo)d=normalizar(x)}}catch(e){}
+ if(!d)d=dadosIniciais();
+ S=d;salvar(aplicarPatches(S));return S;
+}
+function salvar(alterou=true){
+ if(alterou)S.config.alteradoEm=new Date().toISOString();
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){lsOK=false}
+ if(document.getElementById('stArq'))statusArq();
+}
+const pendente_arq=()=>!S.config.salvoArquivoEm||(S.config.alteradoEm&&S.config.alteradoEm>S.config.salvoArquivoEm);
+const dt=iso=>iso?new Date(iso).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+const lsGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function statusArq(){
+ const b=$('#stArq');
+ if(S.config.modoRede===false){b.textContent='';return}
+ if(pendente_arq()){b.className='starq pend';b.textContent='● Alterações não salvas · Salvar na pasta';b.title='Clique para salvar o arquivo dados-F44.json na pasta compartilhada'}
+ else{b.className='starq ok';b.textContent='✓ Salvo na pasta '+dt(S.config.salvoArquivoEm);b.title='Último salvamento'+(S.config.salvoPor?' por '+S.config.salvoPor:'')+'. Clique para salvar de novo.'}
+}
+
+/* ---------- situação informada em 17/12/2026 ---------- */
+function dadosIniciais(){return vazio()}
+
+/* ---------- dados fictícios (versão de demonstração) ---------- */
+function dadosDemo(){
+ const s=vazio(),d=desloc,id=p=>p+'-'+uid();
+ s.config.titulo='Fragata Independência';s.config.subtitulo='Controle da Divisão · DEMONSTRAÇÃO';
+ const eq=(nome,situacao,obs,desde)=>({id:id('eq'),nome,sistema:'',situacao,desde:desde||'',obs:obs||''});
+ s.equipamentos=[eq('Bomba de incêndio 1','Operando'),eq('Bomba de incêndio 2','Inoperante','Motor elétrico em reparo no estaleiro.',d(-9)),eq('Bomba de incêndio 3','Operando'),
+  eq('Gerador diesel 1','Operando'),eq('Gerador diesel 2','Operando com restrição','Temperatura de água de resfriamento acima do normal em carga alta.',d(-4)),
+  eq('Compressor de ar 1','Operando'),eq('Compressor de ar 2','Operando'),eq('Planta de AC 1','Operando'),eq('Planta de AC 2','Inoperante','Vazamento de gás refrigerante.',d(-6)),
+  eq('Câmara frigorífica','Operando'),eq('Máquina do leme','Operando'),eq('Purificador de óleo','Operando')];
+ const rep=(equipamento,descricao,prioridade,status,hist,previsao,resp)=>({id:id('rp'),equipamento,sistema:'',descricao,prioridade,status,responsavel:resp||'',referencia:'',abertura:hist[0][0],previsao:previsao||'',historico:hist.map(([data,texto])=>({data,texto}))});
+ const r1=rep('Bomba de incêndio 2','Reparo do motor elétrico no estaleiro.','Alta','Aguardando apoio externo',[[d(-9),'Reparo registrado'],[d(-8),'Motor desembarcado e enviado ao estaleiro.'],[d(-2),'Estaleiro informou previsão de entrega.']],d(12),'Sgt Silva');
+ const r2=rep('Planta de AC 2','Vazamento de gás refrigerante na linha de líquido.','Alta','Aguardando material',[[d(-6),'Reparo registrado'],[d(-5),'Vazamento localizado com detector eletrônico.'],[d(-3),'Solicitada válvula de serviço. [Status: Em andamento → Aguardando material]']],'','CB Souza');
+ const r3=rep('Gerador diesel 2','Temperatura de água de resfriamento acima do normal em carga alta.','Média','Em andamento',[[d(-4),'Reparo registrado'],[d(-1),'Trocador de calor desmontado para limpeza.']],d(2),'Sgt Lima');
+ const r4=rep('Purificador de óleo','Troca das vedações (manutenção planejada).','Baixa','Concluído',[[d(-12),'Reparo registrado'],[d(-2),'Serviço concluído e testado. [Status: Em andamento → Concluído]']],'','MN Costa');
+ s.reparos=[r1,r2,r3,r4];
+ s.aquisicoes=[
+  {id:id('aq'),item:'Válvula de serviço 3/8"',qtd:2,unidade:'un',pedido:'PED-0142',origem:'Depósito',status:'Em trâmite',reparoId:r2.id,solicitacao:d(-3),previsao:d(-1),obs:'Cobrar andamento com o abastecimento.'},
+  {id:id('aq'),item:'Filtro secador 3/8"',qtd:4,unidade:'un',pedido:'PED-0145',origem:'Depósito',status:'Solicitado',reparoId:'',solicitacao:d(-2),previsao:d(10),obs:''},
+  {id:id('aq'),item:'Contratação de serviço — rebobinamento de motor',qtd:'',unidade:'',pedido:'',origem:'',status:'Em trâmite',reparoId:r1.id,solicitacao:'',previsao:'',obs:'Dispensa eletrônica publicada; lances em breve.'}];
+ const ag=(data,dataFim,hora,titulo,tipo,reparoId,inop)=>({id:id('ag'),titulo,data,dataFim:dataFim||'',hora:hora||'',tipo,reparoId:reparoId||'',inoperante:inop?'Sim':'Não',feito:'Previsto',obs:''});
+ s.agenda=[ag(d(0),'','09:00','Teste do gerador após limpeza do trocador','Inspeção / teste',r3.id),ag(d(0),'','14:00','Reunião com o abastecimento','Outro',r2.id),
+  ag(d(1),'','','Cotação da válvula de serviço','Licitação / cotação',r2.id),ag(d(3),d(5),'','Substituição do isolamento da rede de água gelada','Serviço','',true),
+  ag(d(4),'','14:00','Lances da dispensa eletrônica','Licitação / cotação',r1.id),ag(d(12),'','','Entrega do motor pelo estaleiro','Entrega / recebimento',r1.id)];
+ const mv=(dd,t,q,m)=>({data:d(dd),tipo:t,qtd:q,motivo:m});
+ s.estoque=[
+  {id:id('es'),item:'Gás R-134a',categoria:'Gás refrigerante',especificacao:'Cilindro 13,6 kg',unidade:'kg',minimo:20,local:'Paiol de gases',movs:[mv(-30,'E',40.8,'Saldo inicial'),mv(-5,'S',9.5,'Recarga da planta de AC 1')]},
+  {id:id('es'),item:'Gás R-404A',categoria:'Gás refrigerante',especificacao:'Cilindro 10,9 kg',unidade:'kg',minimo:15,local:'Paiol de gases',movs:[mv(-30,'E',21.8,'Saldo inicial'),mv(-9,'S',10,'Recarga da câmara frigorífica')]},
+  {id:id('es'),item:'Filtro secador 3/8"',categoria:'Filtro',especificacao:'',unidade:'un',minimo:4,local:'Paiol de sobressalentes',movs:[mv(-30,'E',3,'Saldo inicial')]},
+  {id:id('es'),item:'Elemento filtrante de óleo lubrificante',categoria:'Filtro',especificacao:'',unidade:'un',minimo:4,local:'Paiol de sobressalentes',movs:[mv(-30,'E',8,'Saldo inicial'),mv(-12,'S',2,'Manutenção do purificador')]},
+  {id:id('es'),item:'Óleo lubrificante',categoria:'Óleo',especificacao:'',unidade:'L',minimo:200,local:'Tanque de reserva',movs:[mv(-30,'E',600,'Saldo inicial'),mv(-7,'S',180,'Reposição')]}];
+ const mm=(e,p,v,u)=>({id:id('ma'),equipamento:e,parametro:p,valor:v,unidade:u,fonte:'Valor fictício',obs:''});
+ s.manual=[mm('Planta de AC 1','Fluido refrigerante','R-134a',''),mm('Planta de AC 1','Carga de gás','45','kg'),mm('Planta de AC 1','Óleo do compressor','POE ISO 68',''),
+  mm('Bomba de incêndio 1','Vazão nominal','120','m³/h'),mm('Bomba de incêndio 1','Pressão de descarga','7','bar'),mm('Purificador de óleo','Intervalo de limpeza do tambor','250','h')];
+ return s;
+}
+
+/* ---------- eventos do calendário ---------- */
+function eventosDia(iso){
+ const ev=[];
+ S.agenda.forEach(a=>{const f=fimAg(a);if(a.data<=iso&&iso<=f)ev.push({k:'ag',id:a.id,hora:a.hora||'',titulo:a.titulo,tipo:a.tipo,cor:COR_AG[a.tipo]||'#78909c',rep:S.reparos.find(r=>r.id===a.reparoId),inop:a.inoperante==='Sim',sit:sitAg(a),span:f!==a.data?{ini:a.data,fim:f}:null,obs:a.obs})});
+ S.reparos.filter(aberto).forEach(r=>{if(r.previsao===iso)ev.push({k:'rep',hora:'',titulo:'Previsão de conclusão do reparo',tipo:'Prazo',cor:COR_AG['Prazo'],rep:r,sit:'Previsto'})});
+ S.aquisicoes.filter(pendente).forEach(a=>{if(a.previsao===iso)ev.push({k:'aq',hora:'',titulo:'Previsão de chegada: '+a.item,tipo:'Entrega / recebimento',cor:COR_AG['Entrega / recebimento'],rep:S.reparos.find(r=>r.id===a.reparoId),sit:'Previsto'})});
+ return ev.sort((a,b)=>(a.sit!=='Previsto')-(b.sit!=='Previsto')||(a.hora||'99').localeCompare(b.hora||'99'));
+}
+const rotulo=e=>e.titulo+(e.rep?' — '+e.rep.equipamento:'');
+function evHTML(e,iso,acoes=true){
+ const r=e.rep;
+ const dia=e.span?` · dia ${dd(e.span.ini,iso)+1} de ${dd(e.span.ini,e.span.fim)+1} (${brc(e.span.ini)} a ${brc(e.span.fim)})`:'';
+ return `<li class="ev ${e.sit!=='Previsto'?'feito':''}" style="--c:${e.cor}"><div class="hr">${e.hora||''}</div><div class="bd"><b>${esc(e.titulo)}</b>${r?`<span class="eq">${esc(r.equipamento)}</span>`:''}<small>${esc(e.tipo)}${dia}${e.sit!=='Previsto'?' · '+e.sit:''}</small>${e.inop&&e.sit==='Previsto'?'<em class="inop">⛔ Equipamento inoperante</em>':''}${e.obs?`<small>${esc(e.obs)}</small>`:''}</div>${acoes&&e.k==='ag'?`<div class="ea">${e.sit==='Previsto'?`<button type="button" class="btn sm grn" onclick="concluirEv('${e.id}')">✓ Feito</button>`:''}<button type="button" class="btn sm" onclick="editar('agenda','${e.id}')">Editar</button></div>`:''}</li>`;
+}
+function proximos(n,de){
+ const out=[];
+ for(let i=de;i<=n;i++){const d=desloc(i);eventosDia(d).forEach(e=>{if(e.sit!=='Previsto')return;if(e.span&&d!==e.span.ini&&(i!==de||de>0))return;out.push({d,e})})}
+ return out;
+}
+function proxHTML(lista){
+ if(!lista.length)return '<p class="hint">Nada previsto.</p>';
+ return `<ul class="prox">${lista.map(({d,e})=>`<li onclick="calSel='${d}';calMes=null;ir('agenda')"><div class="dt">${brc(d)}<small>${sem(d)}</small></div><div class="tx"><i style="background:${e.cor}"></i>${e.hora?'<b>'+e.hora+'</b> ':''}${esc(e.titulo)}<small>${e.rep?esc(e.rep.equipamento)+' · ':''}${esc(e.tipo)}${e.span?' · até '+brc(e.span.fim):''}${e.inop?' · <span class="late">inoperante</span>':''}</small></div></li>`).join('')}</ul>`;
+}
+
+/* ---------- navegação ---------- */
+function ir(t,f){tab=t;if(f)filtro[t]=f;render();window.scrollTo(0,0)}
+function buscar(v){q=v.trim();$('#limpaBusca').style.display=q?'block':'none';renderMain()}
+function render(){
+ document.title=S.config.titulo+' — Controle';
+ $('#titulo').textContent=S.config.titulo;
+ $('#subtitulo').textContent=S.config.subtitulo;
+ statusArq();
+ const nInop=S.equipamentos.filter(e=>sitE(e)==='Inoperante').length;
+ const nAg=eventosDia(hoje()).filter(e=>e.sit==='Previsto').length;
+ const nav=[['painel','Painel'],['agenda','Agenda',nAg],['reparos','Reparos',S.reparos.filter(aberto).length],['aquisicoes','Aquisições',S.aquisicoes.filter(pendente).length],['equipamentos','Equipamentos',nInop,1],['estoque','Estoque',S.estoque.filter(baixo).length,1],['manual','Dados de manual'],['ajustes','⚙ Ajustes']];
+ $('nav').innerHTML=nav.map(([k,l,n,w])=>`<button class="${tab===k?'on':''}" onclick="ir('${k}')">${l}${n?`<span class="n ${w?'w':''}">${n}</span>`:''}</button>`).join('');
+ renderMain();
+}
+function renderMain(){
+ const v={painel:vPainel,agenda:vAgenda,reparos:vReparos,aquisicoes:vAquis,equipamentos:vEquip,estoque:vEstoque,manual:vManual,ajustes:vAjustes}[tab];
+ $('#app').innerHTML=banners()+(q&&['painel','agenda','ajustes'].includes(tab)?vBusca():v());
+}
+function banners(){
+ let h='';
+ if(DEMO)return `<div class="banner" style="background:#e3f2fd;border:1px solid #90caf9"><div><b>Versão de demonstração — todos os dados são fictícios.</b> Pode mexer à vontade: as alterações ficam só no seu aparelho.</div><button class="btn sm" onclick="if(confirm('Restaurar os dados de demonstração?')){S=dadosDemo();salvar(false);render()}">Restaurar demonstração</button></div>`;
+ const rede=S.config.modoRede!==false;
+ if(rede&&!carregadoSessao)h+=`<div class="banner amb"><div><b>Você está vendo a cópia deste computador</b> (última alteração ${dt(S.config.alteradoEm)}). Se alguém salvou na pasta compartilhada depois disso, ela está desatualizada.</div><button class="btn sm pri" onclick="$('#arqDados').click()">📂 Abrir arquivo da pasta</button></div>`;
+ if(!lsOK&&!rede)h+=`<div class="banner red"><div><b>Este navegador não está guardando os dados.</b> Ative “Usar arquivo na pasta compartilhada” em ⚙ Ajustes para não perder nada.</div></div>`;
+ const ub=S.config.ultimoBackup,tem=S.reparos.length+S.estoque.length+S.manual.length+S.aquisicoes.length+S.agenda.length;
+ const d=ub?Math.floor((Date.now()-new Date(ub))/864e5):null;
+ if(tem&&(rede?(d!==null&&d>=30):(d===null||d>=7))&&!(rede&&!carregadoSessao))h+=`<div class="banner amb"><div><b>Faça um backup.</b> ${d===null?'Ainda não há nenhum backup.':'Último backup há '+d+' dias.'} ${rede?'Guarde uma cópia datada de vez em quando — protege contra o arquivo da pasta ser sobrescrito por engano.':'Os dados ficam só neste navegador — se ele for limpo, tudo se perde.'}</div><button class="btn sm" onclick="backup()">Salvar cópia datada</button></div>`;
+ return h;
+}
+const vazioMsg=(t,b)=>`<div class="empty">${t}${b?`<div style="margin-top:12px">${b}</div>`:''}</div>`;
+
+/* ---------- painel ---------- */
+function boardHTML(){
+ if(!S.equipamentos.length)return '<p class="hint">Nenhum equipamento cadastrado.</p>';
+ const l=S.equipamentos.slice().sort((a,b)=>SIT.indexOf(sitE(a))-SIT.indexOf(sitE(b))||a.nome.localeCompare(b.nome,'pt-BR',{numeric:true}));
+ return `<div class="board">${l.map(e=>{const x=sitAtual(e);return`<button class="eqc ${SITC[x.s]}" title="${esc(x.s+(x.nota?' — '+x.nota:''))}" onclick="ir('equipamentos')"><i></i>${esc(e.nome)}${x.prog?' ⏱':''}</button>`}).join('')}</div>`;
+}
+function vPainel(){
+ const H=hoje(),evH=eventosDia(H);
+ const ab=S.reparos.filter(aberto),alta=ab.filter(r=>r.prioridade==='Alta');
+ const pend=S.aquisicoes.filter(pendente),atr=pend.filter(atrasada),bx=S.estoque.filter(baixo);
+ const inop=S.equipamentos.filter(e=>sitE(e)==='Inoperante'),rest=S.equipamentos.filter(e=>sitE(e)==='Operando com restrição');
+ const kpi=(n,l,sub,cor,go)=>`<button class="kpi ${cor}" onclick="${go}"><b>${n}</b><span>${l}</span><small>${sub}</small></button>`;
+ let h=`<div class="hoje"><div class="panel"><h2>📅 Hoje <span class="d">${longa(H)}</span></h2>
+   ${evH.length?`<ul class="evs">${evH.map(e=>evHTML(e,H)).join('')}</ul>`:'<p class="hint" style="margin:0">Nada previsto para hoje.</p>'}
+  </div><div class="panel"><h2>🗓️ Próximos 7 dias<span class="sp"></span><button class="btn sm" onclick="ir('agenda')">Ver agenda</button></h2>${proxHTML(proximos(7,1))}</div></div>
+ <div class="kpis">
+  ${kpi(inop.length,'Equipamentos inoperantes',rest.length+' operando com restrição',inop.length?'k-red':'k-grn',"ir('equipamentos')")}
+  ${kpi(ab.length,'Reparos em aberto',alta.length+' de alta prioridade','',"ir('reparos','abertos')")}
+  ${kpi(pend.length,'Aquisições pendentes',atr.length?atr.length+' atrasada(s)':'nenhuma atrasada','k-pur',"ir('aquisicoes','pendentes')")}
+  ${kpi(bx.length,'Estoque abaixo do mínimo',S.estoque.length?'de '+S.estoque.length+' itens controlados':'nenhum item cadastrado ainda',bx.length?'k-red':'k-amb',"ir('estoque','baixo')")}
+ </div>
+ <div class="acoes"><button class="btn pri" onclick="abrirResumo()">💬 Resumo para o WhatsApp</button><button class="btn" onclick="planilha('ods')">📊 Planilha LibreOffice (.ods)</button><button class="btn" onclick="ficha('tudo')">📄 Ficha para o celular (PDF)</button><button class="btn ghost" onclick="dialogoHoje()">☀️ Resumo do dia</button></div>
+ <div class="panel"><h2>⚙️ Situação dos equipamentos</h2>${boardHTML()}</div>`;
+ const at=[
+  ...alta.map(r=>({c:'red',tag:'Reparo',t:r.equipamento,s:r.status+(ultimo(r)?' · '+ultimo(r).texto:''),go:"ir('reparos','abertos')"})),
+  ...ab.filter(repVencido).filter(r=>r.prioridade!=='Alta').map(r=>({c:'red',tag:'Vencido',t:r.equipamento,s:'Previsão de conclusão era '+br(r.previsao),go:"ir('reparos','abertos')"})),
+  ...semBaixa().map(a=>{const r=S.reparos.find(x=>x.id===a.reparoId);return{c:'blu',tag:'Sem baixa',t:a.titulo+(r?' — '+r.equipamento:''),s:'Previsto para '+br(a.data)+'. Já aconteceu? Dê baixa na Agenda.',go:"calSel='"+a.data+"';calMes=null;ir('agenda')"}}),
+  ...atr.map(a=>({c:'pur',tag:'Atrasada',t:a.item,s:a.status+' · previsão era '+br(a.previsao)+(a.pedido?' · '+a.pedido:''),go:"ir('aquisicoes','atrasadas')"})),
+  ...bx.map(e=>({c:'amb',tag:'Estoque',t:e.item,s:'Saldo '+num(saldo(e))+' '+e.unidade+' · mínimo '+num(e.minimo),go:"ir('estoque','baixo')"}))];
+ const cont=STATUS_REP.filter(s=>s!=='Concluído').map(s=>[s,ab.filter(r=>r.status===s).length]).filter(x=>x[1]);
+ const rec=[];S.reparos.forEach(r=>(r.historico||[]).forEach((x,i)=>rec.push({d:x.data,i,eq:r.equipamento,t:x.texto})));
+ rec.sort((a,b)=>b.d.localeCompare(a.d)||b.i-a.i);
+ h+=`<div class="cols"><div class="panel"><h2>⚠️ Precisa de atenção</h2>
+  ${ab.length?`<div class="legend">${cont.map(([s,n])=>`<span><i style="background:${COR_REP[s]}"></i>${s}: <b>${n}</b></span>`).join('')}</div><div class="stack">${cont.map(([s,n])=>`<i style="width:${n/ab.length*100}%;background:${COR_REP[s]}" title="${s}: ${n}"></i>`).join('')}</div>`:''}
+  ${at.length?`<ul class="att">${at.map(x=>`<li onclick="${x.go}"><span class="tag ${x.c}">${x.tag}</span><div><b>${esc(x.t)}</b><small>${esc(x.s)}</small></div></li>`).join('')}</ul>`:'<p class="hint">Nada urgente. ✅</p>'}
+ </div><div class="panel"><h2>🕑 Últimos andamentos</h2>
+  ${rec.length?`<ul class="tl">${rec.slice(0,8).map(x=>`<li><b>${brc(x.d)}</b> · ${esc(x.eq)}<small>${esc(x.t)}</small></li>`).join('')}</ul>`:'<p class="hint">Nenhum andamento registrado ainda.</p>'}
+ </div></div>`;
+ return h;
+}
+
+/* ---------- resumo do dia (ao abrir) ---------- */
+function dialogoHoje(){
+ const H=hoje(),ev=eventosDia(H),am=desloc(1),evA=eventosDia(am).filter(e=>e.sit==='Previsto');
+ const sb=semBaixa(),fora=S.equipamentos.filter(e=>sitE(e)!=='Operando').sort((a,b)=>SIT.indexOf(sitE(a))-SIT.indexOf(sitE(b)));
+ const atr=S.aquisicoes.filter(atrasada),venc=S.reparos.filter(repVencido),bx=S.estoque.filter(baixo);
+ const hr=new Date().getHours(),saud=hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite';
+ let b=`<div class="full dhoje"><h3>📅 Previsto para hoje</h3>${ev.length?`<ul class="evs">${ev.map(e=>evHTML(e,H)).join('')}</ul>`:'<p class="vaz">Nada previsto para hoje.</p>'}
+  <h3>➡️ Amanhã · ${longa(am)}</h3>${evA.length?`<ul class="evs">${evA.map(e=>evHTML(e,am,false)).join('')}</ul>`:'<p class="vaz">Nada previsto.</p>'}`;
+ if(fora.length)b+=`<h3>⚙️ Equipamentos fora da condição normal</h3><div class="board">${fora.map(e=>{const x=sitAtual(e);return`<span class="eqc ${SITC[x.s]}" title="${esc(x.nota)}"><i></i>${esc(e.nome)} · ${x.s==='Inoperante'?(x.prog?'inoperante (serviço programado)':'inoperante'):'com restrição'}</span>`}).join('')}</div>`;
+ const al=[...sb.map(a=>'Sem baixa: '+a.titulo+' ('+brc(a.data)+')'),...venc.map(r=>'Previsão vencida: '+r.equipamento+' ('+brc(r.previsao)+')'),...atr.map(a=>'Aquisição atrasada: '+a.item),...bx.map(e=>'Estoque abaixo do mínimo: '+e.item)];
+ if(al.length)b+=`<h3>⚠️ Atenção</h3><ul class="hist" style="margin:0">${al.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ b+='</div>';
+ abrir('',b,null,{cancel:'Ok',head:`<div class="dlhead"><img src="${EMBLEMA}" alt=""><div><b>${saud}! ${esc(S.config.titulo)}</b><span>${longa(H)} de ${H.slice(0,4)}</span></div></div>`,extra:`<button type="button" class="btn pri" onclick="fechar();calSel=hoje();calMes=null;ir('agenda')">Abrir agenda</button>`});
+}
+
+/* ---------- agenda / calendário ---------- */
+function vAgenda(){
+ if(!calSel)calSel=hoje();
+ if(!calMes){const d=new Date(calSel+'T12:00:00');calMes=new Date(d.getFullYear(),d.getMonth(),1)}
+ const y=calMes.getFullYear(),m=calMes.getMonth(),off=new Date(y,m,1).getDay(),H=hoje();
+ const nomeMes=cap(calMes.toLocaleDateString('pt-BR',{month:'long'}))+' '+y;
+ let cells='';
+ for(let i=0;i<42;i++){
+  const dt=new Date(y,m,1-off+i),iso=isoD(dt),ev=eventosDia(iso),fora=dt.getMonth()!==m;
+  if(i>=35&&fora&&dt.getDate()<=7&&i%7===0)break;
+  cells+=`<div class="dia ${fora?'fora':''} ${dt.getDay()%6===0?'fds':''} ${iso===H?'hoj':''} ${iso===calSel?'sel':''}" onclick="selDia('${iso}')"><span class="nd">${dt.getDate()}</span>${ev.slice(0,3).map(e=>`<i class="pill ${e.sit!=='Previsto'?'ok':''} ${e.inop?'inop':''}" style="--c:${e.cor}" title="${esc(rotulo(e))}">${e.hora?e.hora+' ':''}${esc(e.rep?e.rep.equipamento:e.titulo)}</i>`).join('')}${ev.length>3?`<small>+${ev.length-3}</small>`:''}</div>`;
+ }
+ const evS=eventosDia(calSel),sb=semBaixa();
+ return `<div class="cal"><div class="panel">
+  <div class="calbar"><button class="btn sm" onclick="mesNav(-1)" title="Mês anterior">‹</button><h2>${nomeMes}</h2><button class="btn sm" onclick="mesNav(1)" title="Próximo mês">›</button><button class="btn sm" onclick="calSel=hoje();calMes=null;renderMain()">Hoje</button><span class="sp"></span><button class="btn pri sm" onclick="editar('agenda',null,{data:calSel})">+ Compromisso</button></div>
+  <div class="mes">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>`<div class="wd">${d}</div>`).join('')}${cells}</div>
+  <div class="legcal">${TIPOS_AG.map(t=>`<span><i style="background:${COR_AG[t]}"></i>${t}</span>`).join('')}</div>
+ </div><div>
+  <div class="panel"><h2>${calSel===H?'Hoje · ':''}${longa(calSel)}<span class="sp"></span><button class="btn sm" onclick="editar('agenda',null,{data:calSel})">+ Neste dia</button></h2>
+   ${evS.length?`<ul class="evs">${evS.map(e=>evHTML(e,calSel)).join('')}</ul>`:'<p class="hint" style="margin:0">Nada previsto neste dia.</p>'}</div>
+  ${sb.length?`<div class="panel" style="margin-top:14px;border-color:#90caf9"><h2>📌 Passaram sem baixa (${sb.length})</h2><p class="hint">Já aconteceram? Marque “Feito” e registre o resultado — ele vai para o histórico do reparo.</p><ul class="evs">${sb.map(a=>evHTML(eventosDia(a.data).find(e=>e.id===a.id),a.data)).join('')}</ul></div>`:''}
+  <div class="panel" style="margin-top:14px"><h2>🗓️ Próximos 14 dias</h2>${proxHTML(proximos(14,0))}</div>
+ </div></div>`;
+}
+function selDia(iso){calSel=iso;const d=new Date(iso+'T12:00:00');if(d.getMonth()!==calMes.getMonth())calMes=new Date(d.getFullYear(),d.getMonth(),1);renderMain()}
+function mesNav(n){calMes=new Date(calMes.getFullYear(),calMes.getMonth()+n,1);renderMain()}
+function concluirEv(id){
+ const a=S.agenda.find(x=>x.id===id),r=S.reparos.find(x=>x.id===a.reparoId);
+ abrir('Dar baixa — '+a.titulo,
+  `<label class="full"><span>Resultado / observação ${r?'(vai para o histórico do reparo “'+esc(r.equipamento)+'”)':''}</span><textarea id="c_t" rows="3" placeholder="Ex.: 3 empresas enviaram lance; menor valor R$ ...; instalação concluída..."></textarea></label>
+   ${r?`<label><span>Status do reparo</span><select id="c_s">${STATUS_REP.map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select></label>${sitSelect(r.equipamento,'c_q')}`:''}`,
+  ()=>{
+   const t=$('#c_t').value.trim();a.feito='Realizado';
+   if(r){
+    let txt='✓ '+a.titulo+(t?': '+t:'');const s=$('#c_s').value;
+    if(s!==r.status){txt+=' [Status: '+r.status+' → '+s+']';r.status=s}
+    r.historico.push({data:hoje(),texto:txt});
+    aplicarSit(r.equipamento,$('#c_q').value);
+   }else if(t)a.obs=(a.obs?a.obs+' · ':'')+'Resultado: '+t;
+   salvar();render();toast('Baixa registrada');
+  },{ok:'✓ Registrar como feito'});
+}
+
+/* ---------- equipamentos ---------- */
+function sitSelect(nomeEquip,id){
+ const e=equipDe(nomeEquip||'');
+ return `<label><span>Situação do equipamento</span><select id="${id}"><option value="">${e?'— manter: '+esc(e.situacao)+' —':'— não informar —'}</option>${SIT.map(s=>`<option value="${s}">${s}</option>`).join('')}</select></label>`;
+}
+function aplicarSit(nome,nova){
+ if(!nova||!nome)return;
+ let e=equipDe(nome);
+ if(!e){S.equipamentos.push({id:'eq-'+uid(),nome,sistema:'',situacao:nova,desde:hoje(),obs:''});return}
+ if(e.situacao===nova)return;
+ const ant=e.situacao;e.situacao=nova;e.desde=hoje();
+ S.reparos.filter(r=>aberto(r)&&norm(r.equipamento)===norm(nome)).forEach(r=>r.historico.push({data:hoje(),texto:'[Equipamento: '+ant+' → '+nova+']'}));
+}
+function vEquip(){
+ const all=S.equipamentos.filter(bate).sort((a,b)=>SIT.indexOf(a.situacao)-SIT.indexOf(b.situacao)||a.nome.localeCompare(b.nome,'pt-BR',{numeric:true}));
+ const c=s=>S.equipamentos.filter(e=>e.situacao===s).length;
+ return `<div class="bar"><span class="hint" style="margin:0">🔴 ${c('Inoperante')} inoperante(s) · 🟡 ${c('Operando com restrição')} com restrição · 🟢 ${c('Operando')} operando</span><span class="sp"></span><button class="btn pri" onclick="editar('equipamentos')">+ Novo equipamento</button></div>`+
+  (all.length?`<div class="cards">${all.map(cardEq).join('')}</div>`:vazioMsg('Nenhum equipamento cadastrado.'));
+}
+function cardEq(e){
+ const reps=S.reparos.filter(r=>aberto(r)&&norm(r.equipamento)===norm(e.nome));
+ const ags=S.agenda.filter(a=>sitAg(a)==='Previsto'&&fimAg(a)>=hoje()&&reps.some(r=>r.id===a.reparoId)).sort((a,b)=>a.data.localeCompare(b.data));
+ return `<article class="card eqp ${SITC[e.situacao]}">
+  <div class="ch"><div><h3>${esc(e.nome)}</h3>${[e.sistema,e.modelo,e.codeq&&'CODEQ '+e.codeq].filter(Boolean).length?`<div class="sub">${[e.sistema,e.modelo,e.codeq&&'CODEQ '+e.codeq].filter(Boolean).map(esc).join(' · ')}</div>`:''}</div>${st(e.situacao)}</div>
+  ${sitAtual(e).prog?`<div class="last" style="background:#ffebee;color:var(--red)"><b style="color:var(--red)">Hoje:</b>${esc(sitAtual(e).nota)}</div>`:''}
+  ${e.obs?`<p>${esc(e.obs)}</p>`:''}
+  ${e.desde?`<div class="meta"><span>Nesta situação desde ${br(e.desde)} (${Math.max(0,-dias(e.desde))} dia(s))</span></div>`:''}
+  ${reps.length||ags.length?`<div class="peds">${reps.map(r=>`<span>🔧 ${esc(r.descricao)} — <b>${esc(r.status)}</b></span>`).join('')}${ags.map(a=>`<span class="ag">📅 ${brc(a.data)}${a.dataFim&&a.dataFim>a.data?' a '+brc(a.dataFim):''} · ${esc(a.titulo)}${a.inoperante==='Sim'?' <em class="late">(inoperante)</em>':''}</span>`).join('')}</div>`:''}
+  <div class="acts">${SIT.map(s=>`<button class="btn sm ${s===e.situacao?'':s==='Inoperante'?'red':s==='Operando'?'grn':''}" ${s===e.situacao?'disabled':''} onclick="mudarSit('${e.id}','${s}')">${s==='Operando com restrição'?'Com restrição':s}</button>`).join('')}<button class="btn sm" onclick="editar('equipamentos','${e.id}')">Editar</button></div>
+ </article>`;
+}
+function mudarSit(id,nova){
+ const e=S.equipamentos.find(x=>x.id===id);
+ abrir(e.nome+' → '+nova,`<label class="full"><span>Observação (motivo, restrição, etc.)</span><textarea id="s_o" rows="3">${esc(nova==='Operando'?'':e.obs)}</textarea></label>`,()=>{
+  aplicarSit(e.nome,nova);e.obs=$('#s_o').value.trim();salvar();render();toast(e.nome+': '+nova);
+ },{ok:'Confirmar'});
+}
+
+/* ---------- busca global ---------- */
+function vBusca(){
+ const r=S.reparos.filter(bate),a=S.aquisicoes.filter(bate),e=S.estoque.filter(bate),m=S.manual.filter(bate),g=S.agenda.filter(bate),eq=S.equipamentos.filter(bate);
+ if(!r.length&&!a.length&&!e.length&&!m.length&&!g.length&&!eq.length&&!S.codeq.some(bate))return vazioMsg('Nada encontrado para “'+esc(q)+'”.');
+ let h=`<p class="hint">Resultados para “<b>${esc(q)}</b>”</p>`;
+ if(eq.length)h+=`<div class="sec">Equipamentos (${eq.length})</div><div class="cards">${eq.map(cardEq).join('')}</div>`;
+ if(g.length)h+=`<div class="sec">Agenda (${g.length})</div><ul class="evs">${g.sort((x,y)=>x.data.localeCompare(y.data)).map(x=>{const ev=eventosDia(x.data).find(z=>z.id===x.id);return ev?`<li style="list-style:none"><b style="color:var(--navy2);font-size:13px">${longa(x.data)}</b></li>`+evHTML(ev,x.data):''}).join('')}</ul>`;
+ if(r.length)h+=`<div class="sec">Reparos (${r.length})</div><div class="cards">${r.sort(ordRep).map(cardRep).join('')}</div>`;
+ if(a.length)h+=`<div class="sec">Aquisições (${a.length})</div><div class="cards">${a.map(cardAq).join('')}</div>`;
+ if(m.length)h+=`<div class="sec">Dados de manual (${m.length})</div>`+blocoManual(m);
+ if(e.length)h+=`<div class="sec">Estoque (${e.length})</div><div class="cards">${e.map(cardEst).join('')}</div>`;
+ const cq=S.codeq.filter(bate);
+ if(cq.length)h+=`<div class="sec">CODEQ (${cq.length})</div><section class="card man" style="display:block"><table>${cq.map(c=>`<tr onclick="editar('codeq','${c.id}')"><th>${esc(c.nome)}</th><td><b style="font-family:Consolas,monospace">${esc(c.codigo)}</b></td></tr>`).join('')}</table></section>`;
+ return h;
+}
+
+/* ---------- reparos ---------- */
+const ordRep=(a,b)=>(aberto(b)-aberto(a))||(PO[a.prioridade]-PO[b.prioridade])||String(a.equipamento).localeCompare(String(b.equipamento),'pt-BR',{numeric:true});
+function chips(col,defs,todos){
+ const f=filtro[col];
+ return defs.map(([k,l,fn])=>`<button class="chip ${f===k?'on':''}" data-f="${esc(k)}" onclick="ir('${col}',this.dataset.f)">${esc(l)} <i>${todos.filter(fn).length}</i></button>`).join('');
+}
+function vReparos(){
+ const all=S.reparos.filter(bate);
+ const defs=[['abertos','Em aberto',aberto],['material','Aguardando material',r=>r.status==='Aguardando material'],['concluidos','Concluídos',r=>!aberto(r)],['todos','Todos',()=>true]];
+ const fn=(defs.find(d=>d[0]===filtro.reparos)||defs[0])[2];
+ const lista=all.filter(fn).sort(ordRep);
+ return `<div class="bar">${chips('reparos',defs,all)}<span class="sp"></span><button class="btn pri" onclick="editar('reparos')">+ Novo reparo</button></div>`+
+  (lista.length?`<div class="cards">${lista.map(cardRep).join('')}</div>`:vazioMsg(S.reparos.length?'Nenhum reparo neste filtro.':'Nenhum reparo registrado ainda.'));
+}
+function cardRep(r){
+ const u=ultimo(r),peds=S.aquisicoes.filter(a=>a.reparoId===r.id),eq=equipDe(r.equipamento);
+ const ags=S.agenda.filter(a=>a.reparoId===r.id&&sitAg(a)==='Previsto').sort((a,b)=>a.data.localeCompare(b.data));
+ const venc=repVencido(r);
+ const meta=[`<span class="pri p-${pk(r.prioridade)}">● ${esc(r.prioridade)}</span>`];
+ if(eq)meta.push(`<span class="${eq.situacao==='Operando'?'':'late'}" style="${eq.situacao==='Operando com restrição'?'color:var(--amb)!important':''}">⚙️ ${esc(eq.situacao)}</span>`);
+ if(r.abertura&&aberto(r))meta.push(`<span>Aberto há ${Math.max(0,-dias(r.abertura))} dia(s)</span>`);
+ if(r.previsao)meta.push(`<span class="${venc?'late':''}">Previsão ${br(r.previsao)}${venc?' · vencida':''}</span>`);
+ if(r.responsavel)meta.push(`<span>👤 ${esc(r.responsavel)}</span>`);
+ const sub=[r.sistema,r.referencia].filter(Boolean).map(esc).join(' · ');
+ const h=r.historico||[];
+ return `<article class="card rep p-${pk(r.prioridade)} ${aberto(r)?'':'done'}">
+  <div class="ch"><div><h3>${esc(r.equipamento)}</h3>${sub?`<div class="sub">${sub}</div>`:''}</div>${st(r.status)}</div>
+  <p>${esc(r.descricao)}</p>
+  <div class="meta">${meta.join('')}</div>
+  ${u?`<div class="last"><b>${brc(u.data)}</b>${esc(u.texto)}${u.por?`<small style="color:var(--mut)"> — ${esc(u.por)}</small>`:''}</div>`:''}
+  ${peds.length||ags.length?`<div class="peds">${ags.map(a=>`<span class="ag">📅 ${brc(a.data)} ${sem(a.data)}${a.dataFim&&a.dataFim>a.data?' a '+brc(a.dataFim):''}${a.hora?' '+a.hora:''} · ${esc(a.titulo)}${fimAg(a)<hoje()?' <em class="late">· sem baixa</em>':''}</span>`).join('')}${peds.map(a=>`<span>📦 ${esc(a.item)} — ${esc(a.status)}${atrasada(a)?' <em class="late">· atrasada</em>':''}</span>`).join('')}</div>`:''}
+  ${h.length>1?`<details><summary>Histórico completo (${h.length})</summary><ol class="hist">${h.map(x=>`<li><b>${br(x.data)}</b> — ${esc(x.texto)}${x.por?`<small style="color:var(--mut)"> (${esc(x.por)})</small>`:''}</li>`).join('')}</ol></details>`:''}
+  <div class="acts"><button class="btn sm pri" onclick="andamento('${r.id}')">+ Andamento</button><button class="btn sm" onclick="editar('agenda',null,{reparoId:'${r.id}'})">+ Data na agenda</button><button class="btn sm" onclick="editar('reparos','${r.id}')">Editar</button></div>
+ </article>`;
+}
+function andamento(id){
+ const r=S.reparos.find(x=>x.id===id);
+ abrir('Andamento — '+r.equipamento,
+  `<label><span>Data</span><input type="date" id="a_d" value="${hoje()}"></label>
+   <label><span>Status do reparo</span><select id="a_s">${STATUS_REP.map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select></label>
+   ${sitSelect(r.equipamento,'a_q')}
+   <label class="full"><span>O que aconteceu?</span><textarea id="a_t" rows="3" placeholder="Ex.: material recebido, serviço iniciado, aguardando teste..."></textarea></label>`,
+  ()=>{
+   const t=$('#a_t').value.trim(),s=$('#a_s').value,qv=$('#a_q').value;
+   if(!t&&s===r.status&&!qv){toast('Escreva o andamento ou mude o status');return false}
+   let txt=t;if(s!==r.status){txt=(t?t+' ':'')+'[Status: '+r.status+' → '+s+']';r.status=s}
+   if(txt)r.historico.push({data:$('#a_d').value||hoje(),texto:txt});
+   aplicarSit(r.equipamento,qv);
+   salvar();render();toast('Andamento registrado');
+  },{ok:'Registrar'});
+ setTimeout(()=>$('#a_t').focus(),50);
+}
+
+/* ---------- aquisições ---------- */
+function vAquis(){
+ const all=S.aquisicoes.filter(bate);
+ const defs=[['pendentes','Pendentes',pendente],['atrasadas','Atrasadas',atrasada],['recebidas','Recebidas',a=>a.status==='Recebido'],['todas','Todas',()=>true]];
+ const fn=(defs.find(d=>d[0]===filtro.aquisicoes)||defs[0])[2];
+ const ord=a=>pendente(a)?(atrasada(a)?0:1):2;
+ const lista=all.filter(fn).sort((a,b)=>ord(a)-ord(b)||ETAPAS.indexOf(a.status)-ETAPAS.indexOf(b.status));
+ return `<div class="bar">${chips('aquisicoes',defs,all)}<span class="sp"></span><button class="btn pri" onclick="editar('aquisicoes')">+ Nova aquisição</button></div>`+
+  (lista.length?`<div class="cards">${lista.map(cardAq).join('')}</div>`:vazioMsg(S.aquisicoes.length?'Nenhuma aquisição neste filtro.':'Nenhuma aquisição registrada ainda.'));
+}
+function cardAq(a){
+ const r=S.reparos.find(x=>x.id===a.reparoId),idx=ETAPAS.indexOf(a.status);
+ const sub=[!vazioN(a.qtd)?num(a.qtd)+' '+(a.unidade||''):'',a.pedido,a.origem].filter(Boolean).map(esc).join(' · ');
+ const meta=[];
+ if(a.solicitacao)meta.push(`<span>Solicitado em ${br(a.solicitacao)}</span>`);
+ if(a.previsao)meta.push(`<span class="${atrasada(a)?'late':''}">Previsão ${br(a.previsao)}${atrasada(a)?' · atrasada há '+(-dias(a.previsao))+' dia(s)':''}</span>`);
+ if(r)meta.push(`<span>🔧 ${esc(r.equipamento)}</span>`);
+ return `<article class="card aq ${atrasada(a)?'atr':''} ${pendente(a)?'':'done'}">
+  <div class="ch"><div><h3>${esc(a.item)}</h3>${sub?`<div class="sub">${sub}</div>`:''}</div>${st(a.status)}</div>
+  ${a.status==='Cancelado'?'':`<div class="steps">${ETAPAS.map((s,i)=>`<div class="${i<=idx?'ok':''}"><i></i><span>${s}</span></div>`).join('')}</div>`}
+  ${meta.length?`<div class="meta">${meta.join('')}</div>`:''}
+  ${a.obs?`<div class="last">${esc(a.obs)}</div>`:''}
+  <div class="acts">${pendente(a)?`<button class="btn sm pri" onclick="avancar('${a.id}')">Avançar → ${ETAPAS[Math.min(idx+1,3)]}</button>`:''}<button class="btn sm" onclick="editar('aquisicoes','${a.id}')">Editar</button></div>
+ </article>`;
+}
+function avancar(id){
+ const a=S.aquisicoes.find(x=>x.id===id),i=ETAPAS.indexOf(a.status),novo=ETAPAS[Math.min(i+1,3)];
+ a.status=novo;
+ if(novo==='Solicitado'&&!a.solicitacao)a.solicitacao=hoje();
+ if(novo==='Recebido')aoReceber(a);
+ salvar();render();toast(a.item+' → '+novo);
+}
+function aoReceber(a){
+ const r=S.reparos.find(x=>x.id===a.reparoId);
+ if(r&&aberto(r))r.historico.push({data:hoje(),texto:'Material/serviço recebido: '+a.item+(vazioN(a.qtd)?'':' ('+num(a.qtd)+' '+(a.unidade||'')+')')});
+ const e=S.estoque.find(x=>norm(x.item)===norm(a.item));
+ if(e&&!vazioN(a.qtd)&&confirm(`Lançar entrada de ${num(a.qtd)} ${e.unidade} de “${e.item}” no estoque?`))
+  e.movs.push({data:hoje(),tipo:'E',qtd:Number(a.qtd),motivo:'Recebido'+(a.pedido?' — '+a.pedido:'')});
+}
+
+/* ---------- estoque ---------- */
+function vEstoque(){
+ const all=S.estoque.filter(bate);
+ const cats=CATS.filter(c=>all.some(e=>e.categoria===c));
+ const defs=[['todos','Todos',()=>true],['baixo','Abaixo do mínimo',baixo],...cats.map(c=>[c,c,e=>e.categoria===c])];
+ const fn=(defs.find(d=>d[0]===filtro.estoque)||defs[0])[2];
+ const lista=all.filter(fn).sort((a,b)=>(baixo(b)-baixo(a))||CATS.indexOf(a.categoria)-CATS.indexOf(b.categoria)||a.item.localeCompare(b.item));
+ return `<div class="bar">${chips('estoque',defs,all)}<span class="sp"></span><button class="btn pri" onclick="editar('estoque')">+ Novo item</button></div>`+
+  (lista.length?`<div class="cards">${lista.map(cardEst).join('')}</div>`:vazioMsg(S.estoque.length?'Nenhum item neste filtro.':'Nenhum item de estoque cadastrado ainda.<br>Cadastre gases refrigerantes, filtros, óleos… com saldo e estoque mínimo.',S.estoque.length?'':`<button class="btn pri" onclick="editar('estoque')">+ Cadastrar o primeiro item</button>`));
+}
+function cardEst(e){
+ const s=saldo(e),m=Number(e.minimo)||0,pct=m?Math.max(0,Math.min(100,s/(m*2)*100)):100;
+ const mv=(e.movs||[]).map((x,i)=>({...x,i})).sort((a,b)=>b.data.localeCompare(a.data)||b.i-a.i);
+ const u=mv[0];
+ return `<article class="card est ${baixo(e)?'low':''}">
+  <div class="ch"><div><h3>${esc(e.item)}</h3><div class="sub">${[e.categoria,e.pi&&'PI '+e.pi,e.especificacao].filter(Boolean).map(esc).join(' · ')}</div></div>${baixo(e)?'<span class="st s-low">Abaixo do mínimo</span>':''}</div>
+  ${temSaldo(e)?`<div class="saldo"><b>${num(s)}</b> <span>${esc(e.unidade)}</span>${m?`<small>mínimo ${num(m)} ${esc(e.unidade)}</small>`:''}</div>
+  <div class="gauge"><i style="width:${pct}%"></i>${m?'<u style="left:50%"></u>':''}</div>`:`<div class="saldo"><span style="font-weight:500">Saldo a bordo não informado</span> <button class="btn sm" onclick="mov('${e.id}','E')">Lançar saldo</button></div>`}
+  ${e.uso?`<p style="font-size:13.5px">🔧 ${esc(e.uso)}</p>`:''}
+  ${e.obs?`<div class="last">${esc(e.obs)}</div>`:''}
+  <div class="meta">${e.fornecedor||e.dispDeposito?`<span class="${e.dispDeposito==='Indisponível'?'late':''}" style="${e.dispDeposito==='Disponível'?'color:var(--grn)':''}">🏬 ${esc(e.fornecedor||'Depósito')}${e.dispDeposito?' · '+esc(e.dispDeposito):''}</span>`:''}${e.local?`<span>📍 ${esc(e.local)}</span>`:''}${u?`<span>Últ. mov.: ${u.tipo==='E'?'+':'−'}${num(u.qtd)} em ${brc(u.data)}</span>`:''}</div>
+  ${mv.length?`<details><summary>Movimentações (${mv.length})</summary><table class="mini">${mv.map(x=>`<tr><td>${br(x.data)}</td><td class="${x.tipo==='E'?'e':'s'}">${x.tipo==='E'?'+':'−'}${num(x.qtd)}</td><td>${esc(x.motivo)}</td><td><button title="Apagar esta movimentação" onclick="delMov('${e.id}',${x.i})">×</button></td></tr>`).join('')}</table></details>`:''}
+  <div class="acts"><button class="btn sm grn" onclick="mov('${e.id}','E')">+ Entrada</button><button class="btn sm red" onclick="mov('${e.id}','S')">− Saída</button><button class="btn sm" onclick="editar('estoque','${e.id}')">Editar</button></div>
+ </article>`;
+}
+function mov(id,tipo){
+ const e=S.estoque.find(x=>x.id===id);
+ abrir((tipo==='E'?'Entrada — ':'Saída — ')+e.item,
+  `<label><span>Quantidade (${esc(e.unidade)}) *</span><input type="number" step="any" inputmode="decimal" id="m_q"></label>
+   <label><span>Data</span><input type="date" id="m_d" value="${hoje()}"></label>
+   <label class="full"><span>${tipo==='E'?'Origem / documento':'Motivo / onde foi usado'}</span><input id="m_m"></label>
+   <p class="hint full">Saldo atual: <b>${num(saldo(e))} ${esc(e.unidade)}</b></p>`,
+  ()=>{
+   const qd=Number($('#m_q').value);
+   if(!(qd>0)){toast('Informe a quantidade');return false}
+   if(tipo==='S'&&qd>saldo(e)&&!confirm('A saída é maior que o saldo registrado. Lançar mesmo assim?'))return false;
+   e.movs.push({data:$('#m_d').value||hoje(),tipo,qtd:qd,motivo:$('#m_m').value.trim()});
+   salvar();render();toast('Movimentação lançada');
+  },{ok:tipo==='E'?'Lançar entrada':'Lançar saída'});
+ setTimeout(()=>$('#m_q').focus(),50);
+}
+function delMov(id,i){
+ const e=S.estoque.find(x=>x.id===id),m=e.movs[i];
+ if(!confirm(`Apagar a movimentação de ${br(m.data)} (${m.tipo==='E'?'+':'−'}${num(m.qtd)} ${e.unidade})?`))return;
+ e.movs.splice(i,1);salvar();render();
+}
+
+/* ---------- dados de manual ---------- */
+function blocoManual(lista){
+ const g={};lista.forEach(m=>(g[m.equipamento]=g[m.equipamento]||[]).push(m));
+ return `<div class="manual">${Object.keys(g).sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true})).map(eq=>`<section class="card man"><h3>${esc(eq)}</h3><table>${g[eq].map(m=>`<tr onclick="editar('manual','${m.id}')" title="Clique para editar"><th>${esc(m.parametro)}</th><td><b>${esc(m.valor)}</b> ${esc(m.unidade||'')}${m.obs?`<div class="obs">${esc(m.obs)}</div>`:''}</td><td class="src">${esc(m.fonte||'')}</td></tr>`).join('')}</table></section>`).join('')}</div>`;
+}
+function vManual(){
+ const f=filtro.manual;
+ const eqs=[...new Set(S.manual.map(m=>m.equipamento))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));
+ const ch=(k,l,n)=>`<button class="chip ${f===k?'on':''}" data-f="${esc(k)}" onclick="ir('manual',this.dataset.f)">${esc(l)}${n!=null?` <i>${n}</i>`:''}</button>`;
+ let h=`<div class="bar">${ch('todos','Todos',S.manual.length)}${eqs.map(e=>ch(e,e,S.manual.filter(m=>m.equipamento===e).length)).join('')}${ch('__codeq','🏷️ CODEQ',S.codeq.length)}</div>`;
+ if(f==='__codeq'){
+  const l=S.codeq.filter(bate).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR',{numeric:true}));
+  return h+`<div class="bar"><span class="hint" style="margin:0">Códigos de equipamento (CODEQ) da divisão. Use a busca do topo para filtrar.</span><span class="sp"></span><button class="btn pri" onclick="editar('codeq')">+ Novo código</button></div>`+
+   (l.length?`<section class="card man" style="display:block"><table>${l.map(c=>`<tr onclick="editar('codeq','${c.id}')" title="Clique para editar"><th>${esc(c.nome)}${c.obs?`<div class="obs">${esc(c.obs)}</div>`:''}</th><td><b style="font-family:Consolas,monospace">${esc(c.codigo)}</b></td></tr>`).join('')}</table></section>`:vazioMsg('Nenhum código encontrado.'));
+ }
+ const lista=S.manual.filter(bate).filter(m=>f==='todos'||m.equipamento===f);
+ return h+`<div class="bar"><span class="hint" style="margin:0">Dados fixos de consulta: pressões, capacidades, óleos, ajustes, intervalos de manutenção…</span><span class="sp"></span><button class="btn" onclick="ficha('manual')">📄 PDF para o celular</button><button class="btn pri" onclick="editar('manual',null,filtro.manual!=='todos'?{equipamento:filtro.manual}:null)">+ Novo dado</button></div>`+
+  (lista.length?blocoManual(lista):vazioMsg(S.manual.length?'Nada encontrado.':'Nenhum dado de manual cadastrado ainda.',S.manual.length?'':`<button class="btn pri" onclick="editar('manual')">+ Cadastrar o primeiro dado</button>`));
+}
+
+/* ---------- ajustes ---------- */
+function vAjustes(){
+ const ub=S.config.ultimoBackup;
+ return `<div class="set">
+ <div class="panel"><h2>Identificação</h2>
+  <label>Título<input value="${esc(S.config.titulo)}" onchange="S.config.titulo=this.value||'Fragata Independência';salvar();render()"></label>
+  <label>Subtítulo<input value="${esc(S.config.subtitulo)}" onchange="S.config.subtitulo=this.value;salvar();render()"></label>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--txt)"><input type="checkbox" ${S.config.popupHoje!==false?'checked':''} onchange="S.config.popupHoje=this.checked;salvar()" style="margin:0"> Mostrar o resumo do dia ao abrir</label>
+ </div>
+ <div class="panel"><h2>📁 Pasta compartilhada</h2>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--txt)"><input type="checkbox" ${S.config.modoRede!==false?'checked':''} onchange="S.config.modoRede=this.checked;salvar(false);render()" style="margin:0"> Usar o arquivo dados-F44.json da pasta compartilhada (recomendado)</label>
+  <p><b>Arquivo aberto nesta sessão:</b> ${carregadoSessao?'sim':'não'} · <b>Último salvamento na pasta:</b> ${dt(S.config.salvoArquivoEm)}${S.config.salvoPor?' por '+esc(S.config.salvoPor):''}</p>
+  <label>Seu posto e nome (aparece para quem abrir o arquivo)<input value="${esc(lsGet('f44.operador'))}" onchange="lsSet('f44.operador',this.value.trim())"></label>
+  <div class="acts"><button class="btn" onclick="$('#arqDados').click()">📂 Abrir arquivo da pasta</button><button class="btn pri" onclick="salvarArquivo()">💾 Salvar na pasta</button></div>
+  <p style="margin-top:12px"><b>Como funciona:</b> deixe este programa e o dados-F44.json na mesma pasta compartilhada. Em qualquer computador, abra o programa, carregue o arquivo e, ao terminar, clique em <b>Salvar na pasta</b> e substitua o dados-F44.json. <b>Uma pessoa editando por vez</b> — quem salvar por último sobrescreve.</p>
+  <p><b>Firefox:</b> em Configurações → Geral → Downloads, marque <i>“Sempre perguntar onde salvar arquivos”</i>. Assim, ao salvar, ele pergunta a pasta e você escolhe a compartilhada.</p>
+ </div>
+ <div class="panel"><h2>💾 Cópias datadas</h2>
+  <p>Além do arquivo da pasta, guarde de vez em quando uma cópia com data (backup-F44-AAAA-MM-DD.json). Se o arquivo principal for sobrescrito por engano, é com ela que se recupera.</p>
+  <p><b>Último backup:</b> ${ub?new Date(ub).toLocaleString('pt-BR'):'nunca'}</p>
+  <div class="acts"><button class="btn" onclick="backup()">Salvar cópia datada</button><button class="btn" onclick="$('#arqBk').click()">Restaurar cópia…</button><input type="file" id="arqBk" accept=".json,application/json" style="display:none" onchange="restaurar(this.files[0]);this.value=''"></div>
+ </div>
+ <div class="panel"><h2>📤 Exportar</h2>
+  <p>A planilha sai com uma aba para cada parte: resumo, equipamentos, agenda, reparos, andamentos, aquisições, estoque, movimentações e dados de manual.</p>
+  <div class="acts"><button class="btn pri" onclick="planilha('ods')">Planilha LibreOffice (.ods)</button><button class="btn" onclick="planilha('xlsx')">Excel (.xlsx)</button></div>
+ </div>
+ <div class="panel"><h2>📱 Levar para o celular</h2>
+  <p><b>Resumo do dia:</b> Painel → “Resumo para o WhatsApp” → Copiar → no WhatsApp Web, abra a conversa com você mesmo e cole.</p>
+  <p><b>Consulta offline:</b> “Ficha para o celular (PDF)” → na janela de impressão escolha <i>Salvar como PDF</i> → envie para você mesmo no WhatsApp → no iPhone, salve no app Arquivos. Abre sem sinal.</p>
+ </div>
+ <div class="panel"><h2>Zona de perigo</h2>
+  <p>Apaga tudo deste navegador. Faça um backup antes.</p><button class="btn danger" onclick="apagarTudo()">Apagar todos os dados</button>
+ </div></div>`;
+}
+function apagarTudo(){
+ if(!confirm('Apagar TODOS os dados deste controle?'))return;
+ if(prompt('Para confirmar, digite APAGAR')!=='APAGAR')return;
+ const c=S.config;S=vazio();S.config.titulo=c.titulo;S.config.subtitulo=c.subtitulo;salvar();tab='painel';render();toast('Dados apagados');
+}
+function baixar(nome,conteudo,tipo){
+ if(DEMO){toast('Na demonstração, baixar arquivos está desativado');return}
+ const b=conteudo instanceof Blob?conteudo:new Blob([conteudo],{type:tipo});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+}
+function backup(){
+ S.config.ultimoBackup=new Date().toISOString();salvar(false);
+ baixar('backup-F44-'+hoje()+'.json',JSON.stringify(S,null,1),'application/json');
+ render();toast('Backup salvo na pasta de Downloads');
+}
+function restaurar(f){
+ if(!f)return;
+ const rd=new FileReader();
+ rd.onload=()=>{try{
+  const d=JSON.parse(rd.result);
+  if(!Array.isArray(d.reparos)||!Array.isArray(d.estoque))throw new Error('o arquivo não parece um backup deste controle');
+  if(!confirm('Substituir TODOS os dados atuais pelo backup de '+(d.config&&d.config.ultimoBackup?new Date(d.config.ultimoBackup).toLocaleString('pt-BR'):'data desconhecida')+'?'))return;
+  S=normalizar(d);aplicarPatches(S);salvar();render();toast('Cópia restaurada — clique em Salvar na pasta para gravar no arquivo compartilhado');
+ }catch(e){alert('Não foi possível restaurar: '+e.message)}};
+ rd.readAsText(f);
+}
+
+/* ---------- formulários ---------- */
+let okAtual=null,delAtual=null,cancelAtual=null;
+const DLG=document.getElementById('dlg');
+const dlgNativo=typeof DLG.showModal==='function';
+function dlgShow(){if(dlgNativo){if(!DLG.open)DLG.showModal()}else{DLG.setAttribute('open','');DLG.classList.add('poly');document.body.classList.add('dlgopen')}}
+function abrir(titulo,corpo,onOk,op={}){
+ $('#dlgh').innerHTML=op.head||`<h2>${esc(titulo)}</h2>`;
+ $('#dlgb').innerHTML=corpo;
+ $('#dlga').innerHTML=(op.del?`<button type="button" class="btn ghost" style="color:var(--red)" onclick="excluirAtual()">Excluir</button><span class="sp"></span>`:'')+
+  `<button type="button" class="btn" onclick="cancelarAtual()">${op.cancel||'Cancelar'}</button>`+(op.extra||'')+(onOk?`<button type="submit" class="btn pri">${op.ok||'Salvar'}</button>`:'');
+ okAtual=onOk;delAtual=op.del||null;cancelAtual=op.onCancel||null;
+ dlgShow();DLG.scrollTop=0;
+}
+function fechar(){if(dlgNativo){try{if(DLG.open)DLG.close()}catch(e){}}else{DLG.removeAttribute('open');DLG.classList.remove('poly');document.body.classList.remove('dlgopen')}}
+function cancelarAtual(){const c=cancelAtual;fechar();if(c)c()}
+function excluirAtual(){if(delAtual&&delAtual()!==false)fechar()}
+$('#dlgf').addEventListener('submit',ev=>{ev.preventDefault();if(okAtual&&okAtual()===false)return;fechar()});
+function datalists(){
+ const u=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y,'pt-BR',{numeric:true}));
+ const dl=(id,arr)=>`<datalist id="dl-${id}">${arr.map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`;
+ return dl('equip',u([...S.equipamentos.map(e=>e.nome),...S.reparos.map(r=>r.equipamento),...S.manual.map(m=>m.equipamento)]))+dl('sist',u([...S.reparos.map(r=>r.sistema),...S.equipamentos.map(e=>e.sistema)]))+dl('itens',u(S.estoque.map(e=>e.item)));
+}
+function formHTML(col,obj,novo){
+ return SCHEMA[col].campos.filter(c=>!(c.soNovo&&!novo)).map(c=>{
+  if(c.t==='situ')return sitSelect(obj.equipamento,'f__sit');
+  const v=obj[c.k]!==undefined?obj[c.k]:(typeof c.def==='function'?c.def():(c.def??''));
+  const id='f_'+c.k;let inp;
+  if(c.t==='area')inp=`<textarea id="${id}" rows="3">${esc(v)}</textarea>`;
+  else if(c.t==='sel')inp=`<select id="${id}">${c.o.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  else if(c.t==='rep')inp=`<select id="${id}"><option value="">— nenhum —</option>${S.reparos.filter(r=>aberto(r)||r.id===v).sort(ordRep).map(r=>`<option value="${r.id}" ${r.id===v?'selected':''}>${esc(r.equipamento)} — ${esc(r.descricao.slice(0,45))}</option>`).join('')}</select>`;
+  else inp=`<input id="${id}" type="${{date:'date',num:'number',time:'time'}[c.t]||'text'}"${c.t==='num'?' step="any" inputmode="decimal"':''} value="${esc(v)}"${c.dl?` list="dl-${c.dl}"`:''}>`;
+  return `<label class="${c.t==='area'||c.full?'full':''}"><span>${c.l}${c.req?' *':''}</span>${inp}</label>`;
+ }).join('')+datalists();
+}
+function editar(col,id,preset){
+ const obj=id?S[col].find(x=>x.id===id):Object.assign({},preset||{});const novo=!id;const sc=SCHEMA[col];
+ abrir((novo?'Novo ':'Editar ')+sc.nome,formHTML(col,obj,novo),()=>{
+  const v={};
+  for(const c of sc.campos){
+   if(c.soNovo&&!novo)continue;
+   const el=$('#f_'+c.k);let x=el.value.trim();
+   if(c.t==='num')x=x===''?'':Number(x);
+   if(c.req&&x===''){el.focus();toast('Preencha: '+c.l);return false}
+   v[c.k]=x;
+  }
+  if(col==='reparos'){
+   const sit=v._sit;delete v._sit;
+   if(novo){v.id='rp-'+uid();v.historico=[{data:v.abertura||hoje(),texto:'Reparo registrado'}];S.reparos.push(v)}
+   else{if(v.status!==obj.status)obj.historico.push({data:hoje(),texto:'[Status: '+obj.status+' → '+v.status+']'});Object.assign(obj,v)}
+   aplicarSit(v.equipamento,sit);
+  }else if(col==='agenda'){
+   if(v.dataFim&&v.dataFim<v.data){toast('A data final é anterior à inicial');return false}
+   if(novo){v.id='ag-'+uid();S.agenda.push(v)}else Object.assign(obj,v);
+  }else if(col==='equipamentos'){
+   if(novo){if(equipDe(v.nome)){toast('Já existe um equipamento com esse nome');return false}v.id='eq-'+uid();if(!v.desde)v.desde=hoje();S.equipamentos.push(v)}
+   else{
+    if(v.situacao!==obj.situacao){const nv=v.situacao;v.situacao=obj.situacao;Object.assign(obj,v);const d=obj.desde;aplicarSit(obj.nome,nv);if(v.desde&&v.desde!==d)obj.desde=v.desde}
+    else Object.assign(obj,v);
+   }
+  }else if(col==='estoque'){
+   const si=v.saldoInicial;delete v.saldoInicial;
+   if(novo){v.id='es-'+uid();v.movs=si?[{data:hoje(),tipo:'E',qtd:si,motivo:'Saldo inicial'}]:[];S.estoque.push(v)}else Object.assign(obj,v);
+  }else if(col==='aquisicoes'){
+   const virou=v.status==='Recebido'&&obj.status!=='Recebido';
+   let alvo;if(novo){v.id='aq-'+uid();S.aquisicoes.push(v);alvo=v}else{Object.assign(obj,v);alvo=obj}
+   if(virou)aoReceber(alvo);
+  }else{if(novo){v.id=(col==='codeq'?'cq-':'ma-')+uid();S[col].push(v)}else Object.assign(obj,v)}
+  salvar();render();toast('Salvo');
+ },{del:novo?null:()=>excluir(col,id)});
+ if(novo)setTimeout(()=>{const f=$('#dlgb input:not([type=date]),#dlgb textarea');if(f)f.focus()},50);
+}
+function excluir(col,id){
+ const o=S[col].find(x=>x.id===id);
+ const nome=col==='reparos'?o.equipamento:(o.item||o.parametro||o.titulo||o.nome||o.codigo||'');
+ if(!confirm('Excluir “'+nome+'”? Não dá para desfazer.'))return false;
+ S[col]=S[col].filter(x=>x.id!==id);
+ if(col==='reparos'){S.aquisicoes.forEach(a=>{if(a.reparoId===id)a.reparoId=''});S.agenda.forEach(a=>{if(a.reparoId===id)a.reparoId=''})}
+ salvar();render();toast('Excluído');
+}
+
+/* ---------- resumo para WhatsApp ---------- */
+function resumoTexto(estCompleto){
+ const L=[],c=S.config,H=hoje();
+ L.push('*'+c.titulo.toUpperCase()+'*'+(c.subtitulo?' — '+c.subtitulo:''));
+ L.push('_Situação em '+br(H)+' ('+sem(H)+')_');
+ const evH=eventosDia(H).filter(e=>e.sit==='Previsto');
+ L.push('','*📅 HOJE*');
+ if(!evH.length)L.push('Nada previsto.');
+ evH.forEach(e=>L.push('• '+(e.hora?e.hora+' ':'')+rotulo(e)+(e.span?' (dia '+(dd(e.span.ini,H)+1)+' de '+(dd(e.span.ini,e.span.fim)+1)+')':'')+(e.inop?' ⛔ inoperante':'')));
+ const px=proximos(7,1);
+ L.push('','*🗓️ PRÓXIMOS 7 DIAS*');
+ if(!px.length)L.push('Nada previsto.');
+ px.forEach(({d,e})=>L.push('• '+brc(d)+' '+sem(d)+(e.hora?' '+e.hora:'')+' — '+rotulo(e)+(e.span?' (até '+brc(e.span.fim)+')':'')+(e.inop?' ⛔ inoperante':'')));
+ if(S.equipamentos.length){
+  L.push('','*⚙️ EQUIPAMENTOS*');
+  const g=s=>S.equipamentos.filter(e=>sitE(e)===s).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR',{numeric:true}));
+  g('Inoperante').forEach(e=>{const x=sitAtual(e);L.push('🔴 '+e.nome+' — inoperante'+(x.nota?': '+x.nota:''))});
+  g('Operando com restrição').forEach(e=>L.push('🟡 '+e.nome+' — com restrição'+(e.obs?': '+e.obs:'')));
+  const op=g('Operando');if(op.length)L.push('🟢 Operando: '+op.map(e=>e.nome).join(', '));
+ }
+ const ab=S.reparos.filter(aberto).sort(ordRep);
+ L.push('','*🔧 REPAROS EM ABERTO ('+ab.length+')*');
+ if(!ab.length)L.push('Nenhum.');
+ ab.forEach(r=>{const u=ultimo(r);
+  L.push(({'Alta':'🔴','Média':'🟡','Baixa':'⚪'}[r.prioridade]||'•')+' *'+r.equipamento+'* — '+r.descricao);
+  L.push('    '+r.status+(r.previsao?' · prev. '+brc(r.previsao)+(dias(r.previsao)<0?' (vencida)':''):''));
+  if(u)L.push('    Últ. ('+brc(u.data)+'): '+u.texto);
+ });
+ const pend=S.aquisicoes.filter(pendente).sort((a,b)=>(atrasada(b)-atrasada(a)));
+ if(pend.length){L.push('','*📦 AQUISIÇÕES PENDENTES ('+pend.length+')*');
+  pend.forEach(a=>L.push('• '+a.item+(vazioN(a.qtd)?'':' ('+num(a.qtd)+' '+(a.unidade||'')+')')+' — '+a.status+(a.pedido?' · '+a.pedido:'')+(a.previsao?' · prev. '+brc(a.previsao):'')+(atrasada(a)?' ⚠️ ATRASADA':'')));}
+ const bx=S.estoque.filter(baixo);
+ if(S.estoque.length){L.push('','*🛢️ ESTOQUE ABAIXO DO MÍNIMO ('+bx.length+')*');
+  if(!bx.length)L.push('Tudo acima do mínimo ✅');
+  bx.forEach(e=>L.push('• '+e.item+': '+num(saldo(e))+' '+e.unidade+' (mín. '+num(e.minimo)+')'));}
+ if(estCompleto&&S.estoque.length){
+  L.push('','*📋 SALDO DE ESTOQUE*');
+  S.estoque.slice().sort((a,b)=>CATS.indexOf(a.categoria)-CATS.indexOf(b.categoria)||a.item.localeCompare(b.item)).filter(temSaldo).forEach(e=>L.push('• '+e.item+': '+num(saldo(e))+' '+e.unidade+(baixo(e)?' ⚠️':'')));
+ }
+ const conc=S.reparos.filter(r=>!aberto(r)&&ultimo(r)&&dias(ultimo(r).data)>=-7);
+ if(conc.length){L.push('','*✅ CONCLUÍDOS NOS ÚLTIMOS 7 DIAS*');conc.forEach(r=>L.push('• '+r.equipamento+' — '+r.descricao))}
+ return L.join('\n');
+}
+function abrirResumo(){
+ abrir('Resumo para o WhatsApp',
+  `<label class="full" style="flex-direction:row;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="r_est" onchange="$('#resumoTxt').value=resumoTexto(this.checked)"> Incluir o saldo de todo o estoque</label>
+   <textarea id="resumoTxt" class="full" readonly>${esc(resumoTexto(false))}</textarea>
+   <p class="hint full" style="margin:0">Copie, abra o WhatsApp Web, entre na conversa com você mesmo e cole (Ctrl+V). Os asteriscos viram negrito no WhatsApp.</p>`,
+  ()=>{copiar($('#resumoTxt').value);return false},{ok:'📋 Copiar texto',cancel:'Fechar'});
+}
+async function copiar(t){
+ try{await navigator.clipboard.writeText(t);toast('Copiado! Agora cole no WhatsApp (Ctrl+V)')}
+ catch(e){const x=$('#resumoTxt');x.removeAttribute('readonly');x.select();const ok=document.execCommand('copy');x.setAttribute('readonly','');toast(ok?'Copiado! Agora cole no WhatsApp (Ctrl+V)':'Selecione o texto e use Ctrl+C')}
+}
+
+/* ---------- ficha PDF ---------- */
+function ficha(modo){
+ const c=S.config,p=$('#imprimir'),H=hoje();
+ const t=(cab,linhas)=>`<table><thead><tr>${cab.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${linhas.join('')}</tbody></table>`;
+ let h=`<div class="pcab"><img src="${EMBLEMA}" alt=""><div><h1>${esc(c.titulo)}</h1><div class="psub">${esc(c.subtitulo)} · ${modo==='manual'?'Dados de manual':'Situação em '+br(H)} · gerado em ${new Date().toLocaleString('pt-BR')}</div></div></div>`;
+ if(modo!=='manual'){
+  if(S.equipamentos.length)h+=`<h2>Situação dos equipamentos</h2>`+t(['Equipamento','Situação','Observação'],S.equipamentos.slice().sort((a,b)=>SIT.indexOf(sitE(a))-SIT.indexOf(sitE(b))||a.nome.localeCompare(b.nome,'pt-BR',{numeric:true})).map(e=>{const x=sitAtual(e);return`<tr><td><b>${esc(e.nome)}</b></td><td class="${x.s==='Operando'?'':'baixo'}">${esc(x.s)}</td><td>${esc(x.nota)}</td></tr>`}));
+  const px=proximos(14,0);
+  h+=`<h2>Agenda — próximos 14 dias</h2>`+(px.length?t(['Data','Hora','O que','Equipamento','Obs.'],px.map(({d,e})=>`<tr><td>${br(d)} ${sem(d)}${e.span?'<br>até '+brc(e.span.fim):''}</td><td>${e.hora}</td><td>${esc(e.titulo)}</td><td>${e.rep?esc(e.rep.equipamento):''}</td><td>${e.inop?'<span class="baixo">Equip. inoperante</span>':''}</td></tr>`)):'<p>Nada previsto.</p>');
+  const ab=S.reparos.filter(aberto).sort(ordRep);
+  h+=`<h2>Reparos em aberto (${ab.length})</h2>`+(ab.length?t(['Pri.','Equipamento','Avaria / serviço','Status','Último andamento'],ab.map(r=>{const u=ultimo(r);return`<tr><td>${esc(r.prioridade)}</td><td><b>${esc(r.equipamento)}</b>${r.referencia?'<br>'+esc(r.referencia):''}</td><td>${esc(r.descricao)}</td><td>${esc(r.status)}${r.previsao?'<br>prev. '+br(r.previsao):''}</td><td>${u?br(u.data)+' — '+esc(u.texto):''}</td></tr>`})):'<p>Nenhum.</p>');
+  const pend=S.aquisicoes.filter(pendente);
+  if(pend.length)h+=`<h2>Aquisições pendentes (${pend.length})</h2>`+t(['Item / serviço','Qtd','Pedido','Status','Previsão'],pend.map(a=>`<tr><td>${esc(a.item)}</td><td>${vazioN(a.qtd)?'':num(a.qtd)+' '+esc(a.unidade)}</td><td>${esc(a.pedido)}</td><td>${esc(a.status)}</td><td class="${atrasada(a)?'baixo':''}">${br(a.previsao)}${atrasada(a)?' (atrasada)':''}</td></tr>`));
+  if(S.estoque.length)h+=`<h2>Estoque</h2>`+t(['Item','Categoria','Saldo','Mínimo','Local'],S.estoque.slice().sort((a,b)=>CATS.indexOf(a.categoria)-CATS.indexOf(b.categoria)||a.item.localeCompare(b.item)).map(e=>`<tr><td>${esc(e.item)}${e.especificacao?' <small>('+esc(e.especificacao)+')</small>':''}</td><td>${esc(e.categoria)}</td><td class="${baixo(e)?'baixo':''}">${temSaldo(e)?num(saldo(e))+' '+esc(e.unidade):'não informado'}</td><td>${vazioN(e.minimo)?'':num(e.minimo)}</td><td>${esc(e.local)}</td></tr>`));
+ }
+ const g={};S.manual.forEach(m=>(g[m.equipamento]=g[m.equipamento]||[]).push(m));
+ if(S.manual.length||modo==='manual')h+=`<h2>Dados de manual</h2>`+(S.manual.length?Object.keys(g).sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true})).map(eq=>`<h3>${esc(eq)}</h3>`+t(['Parâmetro','Valor','Fonte'],g[eq].map(m=>`<tr><td>${esc(m.parametro)}</td><td><b>${esc(m.valor)}</b> ${esc(m.unidade)}${m.obs?'<br><small>'+esc(m.obs)+'</small>':''}</td><td>${esc(m.fonte)}</td></tr>`))).join(''):'<p>Nenhum dado cadastrado.</p>');
+ p.innerHTML=h;
+ toast('Na janela que abrir, escolha “Salvar como PDF”');
+ setTimeout(()=>window.print(),300);
+}
+
+/* ---------- planilha ---------- */
+function planilha(tipo){
+ if(DEMO){toast('Na demonstração, a exportação para planilha está desativada');return}
+ if(typeof XLSX==='undefined'){alert('O módulo de planilha não carregou.');return}
+ const wb=XLSX.utils.book_new();
+ const D=iso=>{if(!iso)return'';const[y,m,d]=iso.split('-').map(Number);return tipo==='ods'?new Date(Date.UTC(y,m-1,d)):new Date(y,m-1,d)}; // ODS grava em UTC; XLSX usa hora local
+ const add=(nome,cab,linhas,larg)=>{const ws=XLSX.utils.aoa_to_sheet([cab,...linhas],{cellDates:true,dateNF:'dd/mm/yyyy'});ws['!cols']=larg.map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,nome)};
+ const ab=S.reparos.filter(aberto),pend=S.aquisicoes.filter(pendente);
+ add('Resumo',['Indicador','Valor'],[
+  ['Navio',S.config.titulo],['Controle',S.config.subtitulo],['Situação em',D(hoje())],
+  ['Equipamentos inoperantes',S.equipamentos.filter(e=>sitE(e)==='Inoperante').map(e=>e.nome).join(', ')||'nenhum'],
+  ['Equipamentos com restrição',S.equipamentos.filter(e=>sitE(e)==='Operando com restrição').map(e=>e.nome).join(', ')||'nenhum'],
+  ['Reparos em aberto',ab.length],['  de alta prioridade',ab.filter(r=>r.prioridade==='Alta').length],
+  ['Aquisições pendentes',pend.length],['  atrasadas',pend.filter(atrasada).length],['Itens de estoque abaixo do mínimo',S.estoque.filter(baixo).length]],[30,70]);
+ add('Equipamentos',['Equipamento','Sistema / compartimento','Fabricante / modelo','CODEQ','Situação','Desde','Observação','Reparos em aberto'],
+  S.equipamentos.slice().sort((a,b)=>SIT.indexOf(a.situacao)-SIT.indexOf(b.situacao)||a.nome.localeCompare(b.nome,'pt-BR',{numeric:true})).map(e=>[e.nome,e.sistema,e.modelo||'',e.codeq||'',e.situacao,D(e.desde),e.obs,ab.filter(r=>norm(r.equipamento)===norm(e.nome)).length]),[22,24,30,16,22,12,60,10]);
+ add('Agenda',['Data','Até','Hora','Tipo','O que','Equipamento','Equip. inoperante','Situação','Observações'],
+  S.agenda.slice().sort((a,b)=>a.data.localeCompare(b.data)||(a.hora||'').localeCompare(b.hora||'')).map(a=>{const r=S.reparos.find(x=>x.id===a.reparoId);return[D(a.data),D(a.dataFim),a.hora,a.tipo,a.titulo,r?r.equipamento:'',a.inoperante,sitAg(a),a.obs]}),[12,12,7,20,46,24,10,11,40]);
+ add('Reparos',['Equipamento','Sistema / compartimento','Descrição','Prioridade','Status','Responsável','Nº OS / ref.','Abertura','Previsão','Data últ. andamento','Último andamento'],
+  S.reparos.slice().sort(ordRep).map(r=>{const u=ultimo(r);return[r.equipamento,r.sistema,r.descricao,r.prioridade,r.status,r.responsavel,r.referencia,D(r.abertura),D(r.previsao),u?D(u.data):'',u?u.texto:'']}),[26,22,55,10,24,16,14,12,12,14,55]);
+ const hist=[];S.reparos.forEach(r=>(r.historico||[]).forEach(x=>hist.push([r.equipamento,D(x.data),x.texto,r.status])));
+ add('Andamentos',['Equipamento','Data','Andamento','Status atual do reparo'],hist,[26,12,80,24]);
+ add('Aquisições',['Item / serviço','Qtd','Unidade','Nº pedido / processo','Origem','Status','Solicitação','Previsão','Atrasada','Reparo vinculado','Observações'],
+  S.aquisicoes.map(a=>{const r=S.reparos.find(x=>x.id===a.reparoId);return[a.item,vazioN(a.qtd)?'':Number(a.qtd),a.unidade,a.pedido,a.origem,a.status,D(a.solicitacao),D(a.previsao),atrasada(a)?'SIM':'',r?r.equipamento:'',a.obs]}),[46,8,9,18,20,14,12,12,9,24,45]);
+ add('Estoque',['Item','Categoria','PI / Símbolo','Especificação / embalagem','Unidade','Saldo a bordo','Mínimo','Situação','Onde é usado','Depósito fornecedor','Disponível no depósito','Local','Observações'],
+  S.estoque.map(e=>[e.item,e.categoria,e.pi||'',e.especificacao,e.unidade,temSaldo(e)?saldo(e):'não informado',vazioN(e.minimo)?'':Number(e.minimo),baixo(e)?'ABAIXO DO MÍNIMO':(temSaldo(e)?'OK':''),e.uso||'',e.fornecedor||'',e.dispDeposito||'',e.local,e.obs||'']),[40,16,14,26,9,12,9,18,40,22,12,18,40]);
+ const mv=[];S.estoque.forEach(e=>(e.movs||[]).forEach(m=>mv.push([e.item,D(m.data),m.tipo==='E'?'Entrada':'Saída',Number(m.qtd),e.unidade,m.motivo])));
+ mv.sort((a,b)=>(b[1]-a[1]));
+ add('Movimentações',['Item','Data','Tipo','Quantidade','Unidade','Motivo / origem'],mv,[34,12,10,11,9,40]);
+ add('Dados de manual',['Equipamento','Parâmetro','Valor','Unidade','Fonte','Observação'],
+  S.manual.slice().sort((a,b)=>a.equipamento.localeCompare(b.equipamento)).map(m=>[m.equipamento,m.parametro,m.valor,m.unidade,m.fonte,m.obs]),[32,30,14,10,26,36]);
+ add('CODEQ',['Equipamento / componente','CODEQ','Observação'],S.codeq.slice().sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR',{numeric:true})).map(c=>[c.nome,c.codigo,c.obs||'']),[50,18,30]);
+ XLSX.writeFile(wb,'Controle-F44-'+hoje()+'.'+tipo,{bookType:tipo,cellDates:true});
+ toast('Planilha salva na pasta de Downloads');
+}
+
+/* ---------- arquivo na pasta compartilhada ---------- */
+function dialogoAbrir(){
+ const c=S.config;
+ abrir('',`<div class="full"><p style="margin-top:0">Para trabalhar com a versão mais recente, abra o arquivo <b>dados-F44.json</b> da pasta compartilhada.</p>
+  <button type="button" class="btn pri" style="width:100%;padding:14px;font-size:16px" onclick="$('#arqDados').click()">📂 Abrir dados-F44.json da pasta compartilhada</button>
+  <p class="hint" style="margin:14px 0 6px">Cópia deste computador: última alteração em ${dt(c.alteradoEm)}${c.salvoArquivoEm?' · salva na pasta em '+dt(c.salvoArquivoEm)+(c.salvoPor?' por '+esc(c.salvoPor):''):' · ainda não foi salva na pasta'}.</p>
+  <p class="hint" style="margin:0"><b>Primeira vez?</b> O arquivo ainda não existe: clique em “Usar a cópia deste computador” e depois em <b>Salvar na pasta</b>, no topo da tela, para criá-lo na pasta compartilhada.</p></div>`,
+  null,{cancel:'Usar a cópia deste computador',head:`<div class="dlhead"><img src="${EMBLEMA}" alt=""><div><b>${esc(c.titulo)}</b><span>Abrir os dados da divisão</span></div></div>`,
+  onCancel:()=>{if(S.config.popupHoje!==false)setTimeout(dialogoHoje,150)}});
+}
+function abrirArquivo(f){
+ if(!f)return;
+ const rd=new FileReader();
+ rd.onload=()=>{try{
+  const d=JSON.parse(rd.result);
+  if(!d||!Array.isArray(d.reparos)||!Array.isArray(d.agenda||[]))throw new Error('o arquivo não parece ser do controle da F44');
+  const fc=d.config||{},lc=S.config;
+  if(lc.salvoArquivoEm&&pendente_arq()&&(!fc.salvoArquivoEm||lc.alteradoEm>fc.salvoArquivoEm)){
+   if(!confirm('Este computador tem alterações feitas em '+dt(lc.alteradoEm)+' que NÃO estão no arquivo escolhido (salvo em '+dt(fc.salvoArquivoEm)+').\n\nSe abrir o arquivo, essas alterações locais serão descartadas. Continuar?'))return;
+  }
+  if(lc.salvoArquivoEm&&fc.salvoArquivoEm&&fc.salvoArquivoEm<lc.salvoArquivoEm&&!confirm('Atenção: o arquivo escolhido ('+dt(fc.salvoArquivoEm)+') é MAIS ANTIGO que o último salvo por este computador ('+dt(lc.salvoArquivoEm)+'). Talvez não seja o arquivo certo.\n\nAbrir mesmo assim?'))return;
+  S=normalizar(d);const m=aplicarPatches(S);salvar(m);
+  carregadoSessao=true;fechar();render();
+  toast('Dados carregados — salvos '+(fc.salvoPor?'por '+fc.salvoPor+' ':'')+'em '+dt(fc.salvoArquivoEm));
+  if(S.config.popupHoje!==false)setTimeout(dialogoHoje,250);
+ }catch(e){alert('Não foi possível abrir: '+e.message)}};
+ rd.readAsText(f);
+}
+function salvarArquivo(){
+ if(!carregadoSessao&&S.config.salvoArquivoEm&&!confirm('Você não abriu o arquivo da pasta compartilhada nesta sessão.\nSe outra pessoa salvou depois de '+dt(S.config.salvoArquivoEm)+', as alterações dela serão perdidas.\n\nSalvar mesmo assim?'))return;
+ let op=lsGet('f44.operador');
+ if(!op){op=(prompt('Seu posto e nome (aparece para quem abrir o arquivo):','')||'').trim();if(op)lsSet('f44.operador',op)}
+ S.config.salvoArquivoEm=new Date().toISOString();S.config.salvoPor=op;
+ if(!S.config.alteradoEm||S.config.alteradoEm>S.config.salvoArquivoEm)S.config.alteradoEm=S.config.salvoArquivoEm;
+ salvar(false);carregadoSessao=true;
+ baixar('dados-F44.json',JSON.stringify(S,null,1),'application/json');
+ render();
+ if(!lsGet('f44.dicaSalvar'))abrir('Onde salvar',`<div class="full"><p style="margin-top:0">Na janela que o Firefox abrir, escolha a <b>pasta compartilhada</b> e <b>substitua</b> o arquivo <b>dados-F44.json</b>.</p><p>Se o arquivo foi direto para <i>Downloads</i> (ou ganhou um “(1)” no nome), ative no Firefox: <b>Configurações → Geral → Downloads → “Sempre perguntar onde salvar arquivos”</b>. Até lá, mova o arquivo para a pasta compartilhada e renomeie para dados-F44.json.</p></div>`,()=>{lsSet('f44.dicaSalvar','1')},{ok:'Entendi, não mostrar de novo',cancel:'Fechar'});
+ else toast('Salve na pasta compartilhada substituindo dados-F44.json');
+}
+window.addEventListener('beforeunload',e=>{if(S&&S.config.modoRede!==false&&pendente_arq()){e.preventDefault();e.returnValue='';return ''}});
+
+/* ---------- toast ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+
+/* ---------- início ---------- */
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+</script>
+<script src="nuvem.js"></script>
+</body>
+</html>
