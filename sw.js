@@ -1,7 +1,7 @@
 // Guarda os arquivos do aplicativo no aparelho para abrir sem internet.
 // Rede primeiro, sempre conferindo no servidor se há versão nova; se não houver conexão em 4 s, usa a cópia guardada.
-const VERSAO='f44-v4.1';
-const ARQUIVOS=['./','index.html','config.js','firebase.js','nuvem.js','xlsx.full.min.js','emblema.png','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const VERSAO='f44-v5.0';
+const ARQUIVOS=['./','index.html','config.js','firebase.js','divisao.js','nuvem.js','xlsx.full.min.js','emblema.png','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(ARQUIVOS)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSAO).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

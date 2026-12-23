@@ -239,6 +239,19 @@ dialog h2{margin:0 0 14px;font-size:18px;color:var(--navy)}
 @keyframes gira{to{transform:rotate(360deg)}}
 body.ro button[onclick*="editar("],body.ro button[onclick*="andamento("],body.ro button[onclick*="mov("],body.ro button[onclick*="avancar("],
 body.ro button[onclick*="concluirEv("],body.ro button[onclick*="mudarSit("],body.ro button[onclick*="delMov("],body.ro button[onclick*="Lançar"]{display:none!important}
+body.ro .ed{display:none!important}
+.s-em-delineamento{background:#d9f7ff;color:#006680}.s-aguardando-recurso{background:#dcebf8;color:#1b5e94}.s-recurso-indicado{background:#e6f4dc;color:#3f7a1f}.s-satisfeito,.s-prontificada,.s-autorizada{background:#d7f2e3;color:#00733f}
+.s-pendente,.s-nao-autorizada{background:#ffebee;color:var(--red)}.s-solicitada{background:#fff3e0;color:var(--amb)}.s-ausente{background:#f3e5f5;color:var(--pur)}
+.card.ps{border-left:5px solid var(--c)}.card.comp{border-left:5px solid var(--grn)}.card.comp.pend{border-left-color:var(--amb)}.card.comp.venc{border-left-color:var(--red)}
+.disc{list-style:none;margin:0;padding:0}.disc li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid #f0f2f5;font-size:13.5px}.disc li:first-child{border-top:0}
+.disc .bd{flex:1;min-width:0;overflow-wrap:anywhere}.disc small{display:block;color:var(--mut);font-size:12.5px}.disc .ea{display:flex;gap:4px;flex:none}
+.kv{font-size:13px;margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}.kv dt{color:var(--mut)}.kv dd{margin:0;overflow-wrap:anywhere}
+.msg{white-space:pre-wrap;font-size:12.5px;background:#f5f8fb;border-radius:8px;padding:8px 10px;margin:6px 0 0;overflow-wrap:anywhere}
+.aus{list-style:none;margin:6px 0 0;padding:0;font-size:13.5px}.aus li{padding:5px 0;border-top:1px solid #f0f2f5;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.aus li small{color:var(--mut)}.aus .sp{flex:1}
+.rol{overflow-x:auto}table.tab{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}table.tab th{text-align:left;color:var(--mut);font-size:12px;font-weight:650;padding:8px;border-bottom:2px solid var(--line);vertical-align:bottom}table.tab td{padding:8px;border-top:1px solid #f0f2f5;vertical-align:top}table.tab .r{text-align:right;white-space:nowrap}
+.dia .ausn{color:var(--pur);font-weight:600}
+@media (min-width:861px){nav{flex-wrap:wrap}nav button{padding:9px 8px;font-size:13.5px}nav .n{margin-left:4px;padding:1px 6px}}
+table.tab a,.card .meta a{color:var(--navy2)}#x_n b{margin-right:0}
 @supports (padding:max(0px)){header{padding-top:max(12px,env(safe-area-inset-top))}}
 dialog:not([open]){display:none}
 dialog.poly{position:fixed;top:4vh;left:50%;transform:translateX(-50%);z-index:60;max-height:92vh;overflow:auto;background:#fff;margin:0}
@@ -287,7 +300,7 @@ body.dlgopen::after{content:"";position:fixed;top:0;left:0;right:0;bottom:0;back
  <nav></nav>
 </header>
 <main id="app"></main>
-<footer>Dados na nuvem, sincronizados entre os aparelhos. Depois do primeiro acesso, funciona sem internet. · v4.0</footer>
+<footer>Dados na nuvem, sincronizados entre os aparelhos. Depois do primeiro acesso, funciona sem internet. · v5.0</footer>
 <div id="imprimir"></div>
 <dialog id="dlg"><form id="dlgf"><div id="dlgh"></div><div id="dlgb" class="grid"></div><div class="dlga" id="dlga"></div></form></dialog>
 <div id="toast"></div>
@@ -343,7 +356,7 @@ const SCHEMA={
   {k:'modelo',l:'Fabricante / modelo'},
   {k:'codeq',l:'CODEQ'},
   {k:'obs',l:'Observação',t:'area'}]},
- aquisicoes:{nome:'aquisição / contratação',campos:[
+ aquisicoes:{nome:'aquisição / contratação',fem:1,campos:[
   {k:'item',l:'Item ou serviço',req:1,dl:'itens',full:1},
   {k:'qtd',l:'Quantidade',t:'num'},
   {k:'unidade',l:'Unidade',def:'un'},
@@ -382,6 +395,9 @@ const SCHEMA={
 
 /* ---------- utilitários ---------- */
 const $=s=>document.querySelector(s);
+/* pontos de extensão preenchidos por divisao.js (pedidos de serviço, compartimentos, militares) */
+const EXT={nav:null,vistas:{},salvar:{},campo:null,busca:null,planilha:null,painelHoje:null,kpis:null,atencao:null,celDia:null,painelDia:null,legenda:''};
+const ext=(n,...a)=>typeof EXT[n]==='function'?EXT[n](...a):'';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const slug=s=>norm(s).replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
@@ -539,11 +555,13 @@ function render(){
  const nInop=S.equipamentos.filter(e=>sitE(e)==='Inoperante').length;
  const nAg=eventosDia(hoje()).filter(e=>e.sit==='Previsto').length;
  const nav=[['painel','Painel'],['agenda','Agenda',nAg],['reparos','Reparos',S.reparos.filter(aberto).length],['aquisicoes','Aquisições',S.aquisicoes.filter(pendente).length],['equipamentos','Equipamentos',nInop,1],['estoque','Estoque',S.estoque.filter(baixo).length,1],['manual','Dados de manual'],['ajustes','⚙ Ajustes']];
+ if(EXT.nav)EXT.nav(nav);
  $('nav').innerHTML=nav.map(([k,l,n,w])=>`<button class="${tab===k?'on':''}" onclick="ir('${k}')">${l}${n?`<span class="n ${w?'w':''}">${n}</span>`:''}</button>`).join('');
+ const on=$('nav .on'),nv=$('nav');if(on&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=on.offsetLeft-nv.offsetLeft-(nv.clientWidth-on.offsetWidth)/2;
  renderMain();
 }
 function renderMain(){
- const v={painel:vPainel,agenda:vAgenda,reparos:vReparos,aquisicoes:vAquis,equipamentos:vEquip,estoque:vEstoque,manual:vManual,ajustes:vAjustes}[tab];
+ const v={painel:vPainel,agenda:vAgenda,reparos:vReparos,aquisicoes:vAquis,equipamentos:vEquip,estoque:vEstoque,manual:vManual,ajustes:vAjustes}[tab]||EXT.vistas[tab]||vPainel;
  $('#app').innerHTML=banners()+(q&&['painel','agenda','ajustes'].includes(tab)?vBusca():v());
 }
 function banners(){
@@ -572,13 +590,14 @@ function vPainel(){
  const inop=S.equipamentos.filter(e=>sitE(e)==='Inoperante'),rest=S.equipamentos.filter(e=>sitE(e)==='Operando com restrição');
  const kpi=(n,l,sub,cor,go)=>`<button class="kpi ${cor}" onclick="${go}"><b>${n}</b><span>${l}</span><small>${sub}</small></button>`;
  let h=`<div class="hoje"><div class="panel"><h2>📅 Hoje <span class="d">${longa(H)}</span></h2>
-   ${evH.length?`<ul class="evs">${evH.map(e=>evHTML(e,H)).join('')}</ul>`:'<p class="hint" style="margin:0">Nada previsto para hoje.</p>'}
+   ${evH.length?`<ul class="evs">${evH.map(e=>evHTML(e,H)).join('')}</ul>`:'<p class="hint" style="margin:0">Nada previsto para hoje.</p>'}${ext('painelHoje')}
   </div><div class="panel"><h2>🗓️ Próximos 7 dias<span class="sp"></span><button class="btn sm" onclick="ir('agenda')">Ver agenda</button></h2>${proxHTML(proximos(7,1))}</div></div>
  <div class="kpis">
   ${kpi(inop.length,'Equipamentos inoperantes',rest.length+' operando com restrição',inop.length?'k-red':'k-grn',"ir('equipamentos')")}
   ${kpi(ab.length,'Reparos em aberto',alta.length+' de alta prioridade','',"ir('reparos','abertos')")}
   ${kpi(pend.length,'Aquisições pendentes',atr.length?atr.length+' atrasada(s)':'nenhuma atrasada','k-pur',"ir('aquisicoes','pendentes')")}
   ${kpi(bx.length,'Estoque abaixo do mínimo',S.estoque.length?'de '+S.estoque.length+' itens controlados':'nenhum item cadastrado ainda',bx.length?'k-red':'k-amb',"ir('estoque','baixo')")}
+   ${ext('kpis',kpi)}
  </div>
  <div class="acoes"><button class="btn pri" onclick="abrirResumo()">💬 Resumo para o WhatsApp</button><button class="btn" onclick="planilha('ods')">📊 Planilha LibreOffice (.ods)</button><button class="btn" onclick="ficha('tudo')">📄 Ficha para o celular (PDF)</button><button class="btn ghost" onclick="dialogoHoje()">☀️ Resumo do dia</button></div>
  <div class="panel"><h2>⚙️ Situação dos equipamentos</h2>${boardHTML()}</div>`;
@@ -587,7 +606,8 @@ function vPainel(){
   ...ab.filter(repVencido).filter(r=>r.prioridade!=='Alta').map(r=>({c:'red',tag:'Vencido',t:r.equipamento,s:'Previsão de conclusão era '+br(r.previsao),go:"ir('reparos','abertos')"})),
   ...semBaixa().map(a=>{const r=S.reparos.find(x=>x.id===a.reparoId);return{c:'blu',tag:'Sem baixa',t:a.titulo+(r?' — '+r.equipamento:''),s:'Previsto para '+br(a.data)+'. Já aconteceu? Dê baixa na Agenda.',go:"calSel='"+a.data+"';calMes=null;ir('agenda')"}}),
   ...atr.map(a=>({c:'pur',tag:'Atrasada',t:a.item,s:a.status+' · previsão era '+br(a.previsao)+(a.pedido?' · '+a.pedido:''),go:"ir('aquisicoes','atrasadas')"})),
-  ...bx.map(e=>({c:'amb',tag:'Estoque',t:e.item,s:'Saldo '+num(saldo(e))+' '+e.unidade+' · mínimo '+num(e.minimo),go:"ir('estoque','baixo')"}))];
+  ...bx.map(e=>({c:'amb',tag:'Estoque',t:e.item,s:'Saldo '+num(saldo(e))+' '+e.unidade+' · mínimo '+num(e.minimo),go:"ir('estoque','baixo')"})),
+   ...(ext('atencao')||[])];
  const cont=STATUS_REP.filter(s=>s!=='Concluído').map(s=>[s,ab.filter(r=>r.status===s).length]).filter(x=>x[1]);
  const rec=[];S.reparos.forEach(r=>(r.historico||[]).forEach((x,i)=>rec.push({d:x.data,i,eq:r.equipamento,t:x.texto})));
  rec.sort((a,b)=>b.d.localeCompare(a.d)||b.i-a.i);
@@ -625,16 +645,16 @@ function vAgenda(){
  for(let i=0;i<42;i++){
   const dt=new Date(y,m,1-off+i),iso=isoD(dt),ev=eventosDia(iso),fora=dt.getMonth()!==m;
   if(i>=35&&fora&&dt.getDate()<=7&&i%7===0)break;
-  cells+=`<div class="dia ${fora?'fora':''} ${dt.getDay()%6===0?'fds':''} ${iso===H?'hoj':''} ${iso===calSel?'sel':''}" onclick="selDia('${iso}')"><span class="nd">${dt.getDate()}</span>${ev.slice(0,3).map(e=>`<i class="pill ${e.sit!=='Previsto'?'ok':''} ${e.inop?'inop':''}" style="--c:${e.cor}" title="${esc(rotulo(e))}">${e.hora?e.hora+' ':''}${esc(e.rep?e.rep.equipamento:e.titulo)}</i>`).join('')}${ev.length>3?`<small>+${ev.length-3}</small>`:''}</div>`;
+  cells+=`<div class="dia ${fora?'fora':''} ${dt.getDay()%6===0?'fds':''} ${iso===H?'hoj':''} ${iso===calSel?'sel':''}" onclick="selDia('${iso}')"><span class="nd">${dt.getDate()}</span>${ev.slice(0,3).map(e=>`<i class="pill ${e.sit!=='Previsto'?'ok':''} ${e.inop?'inop':''}" style="--c:${e.cor}" title="${esc(rotulo(e))}">${e.hora?e.hora+' ':''}${esc(e.rep?e.rep.equipamento:e.titulo)}</i>`).join('')}${ev.length>3?`<small>+${ev.length-3}</small>`:''}${ext('celDia',iso)}</div>`;
  }
  const evS=eventosDia(calSel),sb=semBaixa();
  return `<div class="cal"><div class="panel">
   <div class="calbar"><button class="btn sm" onclick="mesNav(-1)" title="Mês anterior">‹</button><h2>${nomeMes}</h2><button class="btn sm" onclick="mesNav(1)" title="Próximo mês">›</button><button class="btn sm" onclick="calSel=hoje();calMes=null;renderMain()">Hoje</button><span class="sp"></span><button class="btn pri sm" onclick="editar('agenda',null,{data:calSel})">+ Compromisso</button></div>
   <div class="mes">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>`<div class="wd">${d}</div>`).join('')}${cells}</div>
-  <div class="legcal">${TIPOS_AG.map(t=>`<span><i style="background:${COR_AG[t]}"></i>${t}</span>`).join('')}</div>
+  <div class="legcal">${TIPOS_AG.map(t=>`<span><i style="background:${COR_AG[t]}"></i>${t}</span>`).join('')}${EXT.legenda}</div>
  </div><div>
   <div class="panel"><h2>${calSel===H?'Hoje · ':''}${longa(calSel)}<span class="sp"></span><button class="btn sm" onclick="editar('agenda',null,{data:calSel})">+ Neste dia</button></h2>
-   ${evS.length?`<ul class="evs">${evS.map(e=>evHTML(e,calSel)).join('')}</ul>`:'<p class="hint" style="margin:0">Nada previsto neste dia.</p>'}</div>
+   ${evS.length?`<ul class="evs">${evS.map(e=>evHTML(e,calSel)).join('')}</ul>`:'<p class="hint" style="margin:0">Nada previsto neste dia.</p>'}${ext('painelDia',calSel)}</div>
   ${sb.length?`<div class="panel" style="margin-top:14px;border-color:#90caf9"><h2>📌 Passaram sem baixa (${sb.length})</h2><p class="hint">Já aconteceram? Marque “Feito” e registre o resultado — ele vai para o histórico do reparo.</p><ul class="evs">${sb.map(a=>evHTML(eventosDia(a.data).find(e=>e.id===a.id),a.data)).join('')}</ul></div>`:''}
   <div class="panel" style="margin-top:14px"><h2>🗓️ Próximos 14 dias</h2>${proxHTML(proximos(14,0))}</div>
  </div></div>`;
@@ -699,7 +719,7 @@ function mudarSit(id,nova){
 /* ---------- busca global ---------- */
 function vBusca(){
  const r=S.reparos.filter(bate),a=S.aquisicoes.filter(bate),e=S.estoque.filter(bate),m=S.manual.filter(bate),g=S.agenda.filter(bate),eq=S.equipamentos.filter(bate);
- if(!r.length&&!a.length&&!e.length&&!m.length&&!g.length&&!eq.length&&!S.codeq.some(bate))return vazioMsg('Nada encontrado para “'+esc(q)+'”.');
+ if(!r.length&&!a.length&&!e.length&&!m.length&&!g.length&&!eq.length&&!S.codeq.some(bate)&&!ext('busca'))return vazioMsg('Nada encontrado para “'+esc(q)+'”.');
  let h=`<p class="hint">Resultados para “<b>${esc(q)}</b>”</p>`;
  if(eq.length)h+=`<div class="sec">Equipamentos (${eq.length})</div><div class="cards">${eq.map(cardEq).join('')}</div>`;
  if(g.length)h+=`<div class="sec">Agenda (${g.length})</div><ul class="evs">${g.sort((x,y)=>x.data.localeCompare(y.data)).map(x=>{const ev=eventosDia(x.data).find(z=>z.id===x.id);return ev?`<li style="list-style:none"><b style="color:var(--navy2);font-size:13px">${longa(x.data)}</b></li>`+evHTML(ev,x.data):''}).join('')}</ul>`;
@@ -709,7 +729,7 @@ function vBusca(){
  if(e.length)h+=`<div class="sec">Estoque (${e.length})</div><div class="cards">${e.map(cardEst).join('')}</div>`;
  const cq=S.codeq.filter(bate);
  if(cq.length)h+=`<div class="sec">CODEQ (${cq.length})</div><section class="card man" style="display:block"><table>${cq.map(c=>`<tr onclick="editar('codeq','${c.id}')"><th>${esc(c.nome)}</th><td><b style="font-family:Consolas,monospace">${esc(c.codigo)}</b></td></tr>`).join('')}</table></section>`;
- return h;
+ return h+ext('busca');
 }
 
 /* ---------- reparos ---------- */
@@ -964,13 +984,14 @@ function formHTML(col,obj,novo){
   if(c.t==='area')inp=`<textarea id="${id}" rows="3">${esc(v)}</textarea>`;
   else if(c.t==='sel')inp=`<select id="${id}">${c.o.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
   else if(c.t==='rep')inp=`<select id="${id}"><option value="">— nenhum —</option>${S.reparos.filter(r=>aberto(r)||r.id===v).sort(ordRep).map(r=>`<option value="${r.id}" ${r.id===v?'selected':''}>${esc(r.equipamento)} — ${esc(r.descricao.slice(0,45))}</option>`).join('')}</select>`;
+  else if(EXT.campo&&EXT.campo(c,id,v))inp=EXT.campo(c,id,v);
   else inp=`<input id="${id}" type="${{date:'date',num:'number',time:'time'}[c.t]||'text'}"${c.t==='num'?' step="any" inputmode="decimal"':''} value="${esc(v)}"${c.dl?` list="dl-${c.dl}"`:''}>`;
   return `<label class="${c.t==='area'||c.full?'full':''}"><span>${c.l}${c.req?' *':''}</span>${inp}</label>`;
  }).join('')+datalists();
 }
 function editar(col,id,preset){
  const obj=id?S[col].find(x=>x.id===id):Object.assign({},preset||{});const novo=!id;const sc=SCHEMA[col];
- abrir((novo?'Novo ':'Editar ')+sc.nome,formHTML(col,obj,novo),()=>{
+ abrir((novo?(sc.fem?'Nova ':'Novo '):'Editar ')+sc.nome,formHTML(col,obj,novo),()=>{
   const v={};
   for(const c of sc.campos){
    if(c.soNovo&&!novo)continue;
@@ -1000,6 +1021,7 @@ function editar(col,id,preset){
    const virou=v.status==='Recebido'&&obj.status!=='Recebido';
    let alvo;if(novo){v.id='aq-'+uid();S.aquisicoes.push(v);alvo=v}else{Object.assign(obj,v);alvo=obj}
    if(virou)aoReceber(alvo);
+  }else if(EXT.salvar[col]){if(EXT.salvar[col](v,obj,novo)===false)return false;
   }else{if(novo){v.id=(col==='codeq'?'cq-':'ma-')+uid();S[col].push(v)}else Object.assign(obj,v)}
   salvar();render();toast('Salvo');
  },{del:novo?null:()=>excluir(col,id)});
@@ -1123,6 +1145,7 @@ function planilha(tipo){
  add('Dados de manual',['Equipamento','Parâmetro','Valor','Unidade','Fonte','Observação'],
   S.manual.slice().sort((a,b)=>a.equipamento.localeCompare(b.equipamento)).map(m=>[m.equipamento,m.parametro,m.valor,m.unidade,m.fonte,m.obs]),[32,30,14,10,26,36]);
  add('CODEQ',['Equipamento / componente','CODEQ','Observação'],S.codeq.slice().sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR',{numeric:true})).map(c=>[c.nome,c.codigo,c.obs||'']),[50,18,30]);
+ ext('planilha',add,D);
  XLSX.writeFile(wb,'Controle-F44-'+hoje()+'.'+tipo,{bookType:tipo,cellDates:true});
  toast('Planilha salva na pasta de Downloads');
 }
@@ -1175,6 +1198,7 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 /* ---------- início ---------- */
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script>
+<script src="divisao.js"></script>
 <script src="nuvem.js"></script>
 </body>
 </html>
